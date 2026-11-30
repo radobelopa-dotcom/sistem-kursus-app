@@ -26,7 +26,7 @@ class Pendaftaran extends Model
     }
 
     protected $fillable = [
-        'users-id',
+        'user_id',
         'jadwal_kelas_id',
         'tanggal_daftar',
         'status',

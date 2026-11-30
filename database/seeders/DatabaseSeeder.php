@@ -2,14 +2,16 @@
 
 namespace Database\Seeders;
 
+use App\Models\JadwalKelas;
+use App\Models\Kursus;
+use App\Models\Pembayaran;
+use App\Models\Pendaftaran;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
@@ -17,9 +19,49 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $instruktur = User::create([
+            'name' => 'Budi Santoso',
+            'email' => 'instruktur@kursus.test',
+            'password' => Hash::make('password123'),
+        ]);
+
+        $siswa = User::create([
+            'name' => 'Rina Wijaya',
+            'email' => 'siswa@kursus.test',
+            'password' => Hash::make('password123'),
+        ]);
+
+        $kursus = Kursus::create([
+            'nama_kursus' => 'English Conversation & Grammar',
+            'deskripsi' => 'Program latihan percakapan aktif dan tata bahasa sehari-hari.',
+            'harga' => 450000,
+            'durasi_minggu' => 6,
+            'status' => 'aktif',
+        ]);
+
+        $jadwal = JadwalKelas::create([
+            'kursus_id' => $kursus->id,
+            'instruktur_id' => $instruktur->id,
+            'nama_kelas' => 'Kelas Pagi A',
+            'hari' => 'Senin & Rabu',
+            'jam_mulai' => '09:00:00',
+            'jam_selesai' => '10:30:00',
+            'kuota' => 20,
+        ]);
+
+        $pendaftaran = Pendaftaran::create([
+            'user_id' => $siswa->id,
+            'jadwal_kelas_id' => $jadwal->id,
+            'tanggal_daftar' => now()->toDateString(),
+            'status' => 'dikonfirmasi',
+        ]);
+
+        Pembayaran::create([
+            'pendaftaran_id' => $pendaftaran->id,
+            'jumlah_bayar' => $kursus->harga,
+            'metode_pembayaran' => 'transfer',
+            'status_pembayaran' => 'lunas',
+            'tanggal_bayar' => now(),
         ]);
     }
 }

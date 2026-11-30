@@ -24,4 +24,14 @@ class JadwalKelas extends Model
     {
         return $this->hasMany(Pendaftaran::class, 'jadwal_kelas_id');
     }
+
+    protected $fillable = [
+        'kursus_id',
+        'instruktur_id',
+        'nama_kelas',
+        'hari',
+        'jam_mulai',
+        'jam_selesai',
+        'kuota',
+    ];
 }

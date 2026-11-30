@@ -24,4 +24,11 @@ class Pendaftaran extends Model
     {
         return $this->hasOne(Pembayaran::class, 'pendaftaran_id');
     }
+
+    protected $fillable = [
+        'users-id',
+        'jadwal_kelas_id',
+        'tanggal_daftar',
+        'status',
+    ];
 }

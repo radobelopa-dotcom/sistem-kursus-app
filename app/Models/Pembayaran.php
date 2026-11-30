@@ -13,4 +13,12 @@ class Pembayaran extends Model
     {
         return $this->belongsTo(Pendaftaran::class, 'pendaftaran_id');
     }
+
+    protected $fillable = [
+        'pendaftaran_id',
+        'jumlah_bayar',
+        'metode_pembayaran',
+        'status_pembayaran',
+        'tanggal_bayar',
+    ];
 }

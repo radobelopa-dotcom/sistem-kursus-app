@@ -23,12 +23,14 @@ class DatabaseSeeder extends Seeder
             'name' => 'Budi Santoso',
             'email' => 'instruktur@kursus.test',
             'password' => Hash::make('password123'),
+            'role' => 'instruktur'
         ]);
 
         $siswa = User::create([
             'name' => 'Rina Wijaya',
             'email' => 'siswa@kursus.test',
             'password' => Hash::make('password123'),
+            'role' => 'peserta'
         ]);
 
         $kursus = Kursus::create([

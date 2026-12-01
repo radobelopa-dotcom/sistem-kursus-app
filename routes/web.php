@@ -5,6 +5,8 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PendaftaranController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JadwalKelasController;
+use App\Http\Controllers\KategoriKursusController;
+use App\Http\Controllers\KursusController;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
 
@@ -26,5 +28,7 @@ Route::middleware('auth')->group(function () {
         Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
         Route::post('/pendaftaran/{pendaftaran}/bayar', [PembayaranController::class, 'store'])->name('pembayaran.store');
         Route::resource('jadwal', JadwalKelasController::class)->except('show');
+        Route::resource('kursus', KursusController::class)->parameters(['kursus' => 'kursus'])->except('show');
+        Route::resource('kategori', KategoriKursusController::class)->except('show');
     });
 });

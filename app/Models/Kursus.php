@@ -26,5 +26,6 @@ class Kursus extends Model
         'harga',
         'durasi_minggu',
         'status',
+        'kategori_kursus_id',
     ];
 }

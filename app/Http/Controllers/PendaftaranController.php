@@ -6,9 +6,15 @@ use App\Http\Requests\StorePendaftaranRequest;
 use App\Models\JadwalKelas;
 use App\Models\Pendaftaran;
 use Illuminate\Http\RedirectResponse;
-
+use Illuminate\View\View;
 class PendaftaranController extends Controller
 {
+    public function create(): View
+    {
+        $jadwals = JadwalKelas::with(['kursus', 'instruktur'])->get();
+
+        return view('pendaftaran.create', compact('jadwals'));
+    }
     public function store(StorePendaftaranRequest $request): RedirectResponse
     {
         $jadwal = JadwalKelas::findOrFail($request->jadwal_kelas_id);

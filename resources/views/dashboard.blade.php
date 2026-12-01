@@ -19,6 +19,7 @@
     @endif
     @if (auth()->user()->role === 'admin')
         <a href="{{ route('admin.pembayaran.index') }}" class="btn btn-success mb-3">Verifikasi Pembayaran</a>
+        <a href="{{ route('admin.jadwal.index') }}" class="btn btn-outline-primary mb-3">Kelola Jadwal Kelas</a>
     @endif
 
     @if (auth()->user()->role === 'peserta')

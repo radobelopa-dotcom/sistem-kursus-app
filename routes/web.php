@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PendaftaranController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\JadwalKelasController;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
 
@@ -24,5 +25,6 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
         Route::post('/pendaftaran/{pendaftaran}/bayar', [PembayaranController::class, 'store'])->name('pembayaran.store');
+        Route::resource('jadwal', JadwalKelasController::class)->except('show');
     });
 });

@@ -51,6 +51,26 @@ class DatabaseSeeder extends Seeder
             'kuota' => 20,
         ]);
 
+        JadwalKelas::create([
+            'kursus_id' => $kursus->id,
+            'instruktur_id' => $instruktur->id,
+            'nama_kelas' => 'Sore B',
+            'hari' => 'Selasa & Kamis',
+            'jam_mulai' => '15:30:00',
+            'jam_selesai' => '17:00:00',
+            'kuota' => 15,
+        ]);
+
+        JadwalKelas::create([
+            'kursus_id' => $kursus->id,
+            'instruktur_id' => $instruktur->id,
+            'nama_kelas' => 'Kelas Penuh',
+            'hari' => 'Sabtu',
+            'jam_mulai' => '13:00:00',
+            'jam_selesai' => '14:30:00',
+            'kuota' => 0,
+        ]);
+
         $pendaftaran = Pendaftaran::create([
             'user_id' => $siswa->id,
             'jadwal_kelas_id' => $jadwal->id,

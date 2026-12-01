@@ -17,6 +17,23 @@
     @if (auth()->user()->role === 'peserta')
         <a href="{{ route('pendaftaran.create') }}" class="btn btn-primary mb-3">Daftar Kelas</a>
     @endif
+    @if (auth()->user()->role === 'admin')
+        <a href="{{ route('admin.pembayaran.index') }}" class="btn btn-success mb-3">Verifikasi Pembayaran</a>
+    @endif
+
+    @if (auth()->user()->role === 'peserta')
+        @php
+            $saya = \App\Models\Pendaftaran::with('jadwalKelas')->where('user_id', auth()->id())->get();
+        @endphp
+        <h6>Pendaftaran Saya</h6>
+        <ul>
+            @forelse ($saya as $s)
+                <li>{{ $s->jadwalKelas->nama_kelas }}: <strong>{{ $s->status }}</strong></li>
+            @empty
+                <li>Belum ada pendaftaran.</li>
+            @endforelse
+        </ul>
+    @endif
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button type="submit" class="btn btn-outline-danger">Logout</button>

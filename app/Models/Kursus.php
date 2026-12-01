@@ -14,6 +14,11 @@ class Kursus extends Model
         return $this->hasMany(JadwalKelas::class, 'kursus_id');
     }
 
+    public function kategoriKursus(): BelongsTo
+    {
+        return $this->belongsTo(KategoriKursus::class, 'kategori_kursus_id');
+    }
+
     protected $fillable = [
         'nama_kursus',
         'deskripsi',

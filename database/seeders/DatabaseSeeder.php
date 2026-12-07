@@ -19,6 +19,13 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        $admin = User::create([
+            'name' => 'Admin Kursus',
+            'email' => 'admin@kursus.test',
+            'password' => hash::make('password123'),
+            'role' => 'admin',
+        ]);
+
         $instruktur = User::create([
             'name' => 'Budi Santoso',
             'email' => 'instruktur@kursus.test',

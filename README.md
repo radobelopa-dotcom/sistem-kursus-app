@@ -131,6 +131,7 @@ php artisan migrate:fresh --seed
 php artisan serve
 ```
 
+The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 Buka `http://127.0.0.1:8000`. File `.env` tidak ikut repositori; `.env.example` tidak berisi rahasia.
 
 ## Akun uji (dummy)
@@ -164,6 +165,8 @@ Seeder juga membuat contoh kursus ("English Conversation & Grammar") dan jadwal 
 
 Base URL: `http://127.0.0.1:8000/api`. Format data JSON. Semua endpoint di luar `register` dan `login` memerlukan token Sanctum pada header `Authorization: Bearer <token>`; permintaan tanpa token yang valid ditolak.
 
+| Method | Endpoint | Fungsi | Role |
+|---|---|---|---|
 | Method | Endpoint | Fungsi |
 |---|---|---|
 | POST | `/api/register` | Daftar akun baru |
@@ -181,6 +184,11 @@ Base URL: `http://127.0.0.1:8000/api`. Format data JSON. Semua endpoint di luar 
 | POST | `/api/jadwal` | Tambah jadwal kelas |
 | PUT | `/api/jadwal/{id}` | Ubah jadwal kelas |
 | DELETE | `/api/jadwal/{id}` | Hapus jadwal kelas |
+| GET | `/api/pendaftaran` | Daftar pendaftaran | peserta, admin |
+| GET | `/api/pendaftaran/{id}` | Detail pendaftaran | peserta (milik sendiri), admin |
+| POST | `/api/pendaftaran` | Buat pendaftaran | peserta |
+| PATCH | `/api/pendaftaran/{id}/status` | Ubah status pendaftaran | admin, instruktur |
+| POST | `/api/pendaftaran/{id}/bayar` | Catat pembayaran pendaftaran | peserta (membayar sendiri) |
 | GET | `/api/pendaftaran` | Daftar pendaftaran |
 | GET | `/api/pendaftaran/{id}` | Detail pendaftaran |
 | POST | `/api/pendaftaran` | Buat pendaftaran |

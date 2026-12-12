@@ -1,0 +1,74 @@
+# Logbook Kontribusi
+
+Proyek: Sistem Informasi Pendaftaran Peserta pada Lembaga Kursus Bahasa Inggris (Kelompok 8, Pengembangan Web 3A)
+
+Repositori: https://github.com/radobelopa-dotcom/sistem-kursus-app
+
+Aturan pengisian:
+- Setiap anggota mengisi bagiannya sendiri lewat pull request, supaya tiap baris punya jejak nama dan tanggal.
+- Isi berkala (misalnya setiap selesai satu fitur), jangan dikumpulkan di akhir.
+- Kolom bukti diisi kode commit, nomor PR, atau issue. Tanggal diambil dari `git log`.
+
+Cara mengambil data commit:
+
+```
+git log --all --pretty=format:"%h|%ad|%an|%s" --date=short
+```
+
+## Satriah Kahar Djabal Tira (IK2511064)
+
+Peran: bagian B (routing, controller, CRUD, logika bisnis) dan C (validasi, autentikasi, otorisasi, keamanan).
+
+| Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
+|---|---|---|---|---|
+| 2026-12-01 | Satriah | Middleware CekRole dan alias `role` untuk pembatasan akses per role | ce67b99 (PR #1) | Selesai |
+| 2026-12-01 | Satriah | LoginRequest (validasi login) dan AuthController (login, logout) | 4310069 (PR #1) | Selesai |
+| 2026-12-01 | Satriah | Route dan view login serta dashboard | fb570eb (PR #1) | Selesai |
+| 2026-12-01 | Satriah | Controller dan validasi pendaftaran dengan aturan kuota dan larangan daftar ganda | 1fd8234 (PR #2) | Selesai |
+| 2026-12-01 | Satriah | Method `create` di PendaftaranController | 2f56210 (PR #2) | Selesai |
+| 2026-12-01 | Satriah | Route dan halaman pendaftaran peserta | aa3400a (PR #2) | Selesai |
+| 2026-12-01 | Satriah | Halaman pendaftaran dan tautan di dashboard | c3e8c98 (PR #2) | Selesai |
+| 2026-12-01 | Satriah | Verifikasi pembayaran oleh admin dengan pengecekan kuota (transaksi database) | 5073dca (PR #3, merge 7dbf865) | Selesai |
+| 2026-12-01 | Satriah | CRUD jadwal kelas untuk admin | d13c432 | Selesai |
+| 2026-12-02 | Satriah | CRUD kursus dan kategori kursus untuk admin; perbaikan `$fillable` kategori pada model Kursus | 4bc59b6 (PR #4) | Selesai |
+| 2026-12-01 s.d. 2026-12-02 | Satriah | Pengujian manual: login gagal, validasi kosong, 403 untuk role salah, daftar ganda, kuota penuh, hapus data yang masih dipakai | Catatan uji di deskripsi PR #2, #3, #4 | Selesai |
+| TODO | Satriah | Catatan presentasi dan README awal | TODO (tautkan PR dokumentasi) | TODO |
+
+Ringkasan Satriah:
+- Fitur yang dikerjakan: login dan logout, middleware role, validasi dengan Form Request, pendaftaran dengan aturan kuota, verifikasi pembayaran, CRUD jadwal kelas, kursus, dan kategori.
+- Kendala: versi PHP laptop (8.3) lebih rendah dari syarat paket (8.4.1), kolom `kategori_kursus_id` belum masuk `$fillable` sehingga kategori tidak tersimpan, import `BelongsTo` hilang di model Kursus.
+- Perbaikan: ganti versi PHP di Laragon, tambah kolom ke `$fillable`, tambah baris `use` pada model.
+
+## Azarya Anugrah R.
+
+Peran: bagian A (database, migration, seeder, relasi ORM) dan D (RESTful API, pengujian, integrasi, dokumentasi).
+
+| Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
+|---|---|---|---|---|
+| 2026-12-01 | Azarya | Seeder jadwal Sore B dan Kelas Penuh | c6f6a37 | Selesai |
+| 2026-12-01 | Azarya | Integrasi dan merge fitur pendaftaran | 37ac43a (PR #2) | Selesai |
+| 2026-12-01 | Azarya | Integrasi dan merge fitur pembayaran | 7dbf865 (PR #3) | Selesai |
+| 2026-12-02 | Azarya | Endpoint REST API auth, kursus, jadwal, dan pendaftaran | 3bed962 | Selesai |
+| 2026-12-02 | Azarya | Integrasi dan merge fitur CRUD kursus | 58e4f96 (PR #4) | Selesai |
+| 2026-12-03 | Azarya | Integrasi dan merge API pembayaran (awal) | e6f5120 (PR #5) | Selesai |
+| 2026-12-07 | Azarya | Penambahan role admin pada `DatabaseSeeder` | 099f991 | Selesai |
+| 2026-12-07 | Azarya | Laporan proyek UTS kelompok 8 (`docs/LAPORAN UTS KELOMPOK 8.pdf`) | 9c5956e | Selesai |
+| 2026-12-07 | Azarya | Integrasi dan merge API pembayaran | dee1437 (PR #6), 0180d7a (PR #7) | Selesai |
+| 2026-12-11 | Azarya | Integrasi dan merge pembaruan README | e5d1c4f (PR #8) | Selesai |
+| 2026-12-12 | Azarya | Integrasi dan merge API pendaftaran-pembayaran serta API auth-kursus-jadwal | 0ba3ac0 (PR #9), cefa190 (PR #10) | Selesai |
+| 2026-12-12 | Azarya | Integrasi dan merge panduan akun/README serta penambahan ERD final (`docs/erd_final.jpg`) | dce4431, 10979d6 (PR #11), 90f35f4 (PR #12) | Selesai |
+```[cite: 16, 17, 18, 19]
+
+*(Catatan: pastikan baris `| Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |` di atas tidak terduplikasi kalau kamu mengganti baris `TODO` saja di dalam tabel yang sudah ada[cite: 15].)*
+
+## Citra Meisya Tandai
+
+| 2026-12-12 | Citra | Uji Postman dan lengkapi role auth, kursus, jadwal | 0c8eb2b | Selesai |
+
+## Munawwarah
+
+| 2026-12-12 | Munawwarah | Lengkapi panduan Postman dan kontribusi tim di README | e4b8b69 | Selesai |
+
+## Vivin Dwi Agra
+
+| 2026-12-12 | Vivin | Uji Postman dan lengkapi role pendaftaran serta pembayaran | 4e98292 | Selesai |

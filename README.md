@@ -192,10 +192,14 @@ Base URL: `http://127.0.0.1:8000/api`. Format data JSON. Semua endpoint di luar 
 
 Status code yang dipakai: 200/201 (sukses), 204 (hapus tanpa isi), 401 (belum login atau token tidak valid), 403 (tanpa izin), 404 (data tidak ditemukan), 422 (validasi gagal).
 
-## Pengujian dengan Postman
+### Pengujian dengan Postman
 
-> TODO: tulis nama dan lokasi file koleksi Postman (kemungkinan di folder `docs/`) dan cara memakainya (import file, atur variabel base URL, lakukan request login lalu pakai tokennya).
-
+1. **Lokasi file koleksi:** folder `docs/`
+   - `docs/api_auth_kursus_jadwal.postman_collection.json` (Auth, Kursus, Jadwal)
+   - `docs/api_pendaftaran_pembayaran.postman_collection.json` (Pendaftaran, Pembayaran)
+2. **Cara import:** buka Postman, klik **Import**, pilih file `.json` di folder `docs/`, lalu klik **Import**.
+3. **Variabel:** atur `base_url` = `http://127.0.0.1:8000/api` (sudah terisi di koleksi). Variabel `token` dikosongkan dan terisi otomatis setelah login.
+4. **Cara menjalankan:** jalankan `php artisan migrate:fresh --seed` dan `php artisan serve`. Kirim `POST /api/login` dengan akun uji (email dan password dari seeder) untuk mendapatkan *Bearer Token*. Token tersimpan otomatis di variabel `token`, lalu request lain bisa dijalankan.
 Koleksi mencakup skenario sukses dan gagal: validasi, data tidak ditemukan, dan akses ditolak.
 
 ## Alur demo singkat
@@ -212,9 +216,9 @@ Koleksi mencakup skenario sukses dan gagal: validasi, data tidak ditemukan, dan 
 |---|---|---|
 | Azarya Anugrah R. | A dan D | Migration, seeder, model, relasi; RESTful API dan Postman Collection |
 | Satriah Kahar Djabal Tira | B dan C | Login/logout, middleware role, validasi (Form Request); pendaftaran dan aturan kuota, verifikasi pembayaran, CRUD jadwal kelas, kursus, dan kategori |
-| Citra Meisya Tandai | TODO | TODO |
-| Munawwarah | TODO | TODO |
-| Vivin Dwi Agra | TODO | TODO |
+| Citra Meisya Tandai | API Auth, Kursus, & Jadwal | Menguji endpoint Auth, Kursus, dan Jadwal di Postman (200/201, 204, 401, 403, 404, 422), menyimpan collection ke docs/api_auth_kursus_jadwal.postman_collection.json, dan melengkapi kolom Role pada tabel RESTful API. |
+| Munawwarah | Dokumentasi README | Membersihkan TODO, menulis panduan Postman, merapikan tabel kontribusi |
+| Vivin Dwi Agra | API Pendaftaran & Pembayaran | Menguji endpoint pendaftaran dan pembayaran di Postman (200/201, 401, 403, 404, 422), menyimpan collection ke docs/api_pendaftaran_pembayaran.postman_collection.json, melengkapi kolom Role pada tabel RESTful API, dan menemukan bug kuota serta pembayaran ganda. |
 
 Setiap fitur dikerjakan di branch sendiri dan digabung ke `main` lewat pull request. Bukti kontribusi lengkap ada di riwayat commit dan pull request repositori ini.
 

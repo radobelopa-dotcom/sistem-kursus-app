@@ -1,61 +1,149 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Informasi Pendaftaran Peserta pada Lembaga Kursus Bahasa Inggris
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek mata kuliah Pengembangan Web (kelas 3A), Kelompok 8, Universitas Mega Buana Palopo. Dosen pengampu: Abdul Malik, S.Kom., M.Cs.
 
-## About Laravel
+Aplikasi web berbasis Laravel untuk mengelola kursus bahasa Inggris: admin mengelola kursus dan jadwal kelas, peserta mendaftar ke kelas, dan admin mencatat pembayaran yang memverifikasi pendaftaran. Tersedia juga RESTful API berautentikasi token (Laravel Sanctum).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Login dan logout dengan tiga role: admin, instruktur, dan peserta
+- Pembatasan akses per role di sisi server (middleware `role`)
+- CRUD jadwal kelas, kursus, dan kategori kursus (khusus admin)
+- Pendaftaran peserta ke jadwal kelas dengan aturan kuota dan larangan daftar ganda
+- Pencatatan pembayaran oleh admin yang otomatis memverifikasi pendaftaran
+- RESTful API (20 endpoint) dengan autentikasi token Sanctum dan Postman Collection
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+- Laravel 13, PHP 8.4.1 atau lebih baru (dikembangkan dengan PHP 8.5)
+- Laravel Sanctum untuk token API
+- MySQL / MariaDB
+- Bootstrap 5 (CDN)
+- Git dan GitHub, Postman
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Role dan hak akses
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Role | Hak akses (aplikasi web) |
+|---|---|
+| Admin | Mengelola kursus, kategori, dan jadwal kelas; mencatat pembayaran dan memverifikasi pendaftaran |
+| Instruktur | Login dan melihat dashboard; menjadi pengampu jadwal kelas (halaman khusus instruktur direncanakan di tahap UAS) |
+| Peserta | Melihat daftar jadwal kelas dan mendaftar; melihat status pendaftaran sendiri |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+Akses yang tidak sesuai role ditolak dengan **403**.
 
-## Agentic Development
+## Aturan bisnis
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+1. **Kuota penuh ditolak.** Kuota dihitung dari pendaftaran berstatus `terverifikasi` pada satu jadwal kelas. Jika sudah sama dengan atau melebihi `kuota`, pendaftaran baru ditolak.
+2. **Daftar ganda ditolak.** Satu peserta tidak bisa mendaftar dua kali di jadwal kelas yang sama (validasi di aplikasi dan unique constraint di database).
+3. **Pembayaran memverifikasi pendaftaran.** Saat admin mencatat pembayaran, pembayaran tersimpan (`lunas`) dan status pendaftaran berubah dari `menunggu` menjadi `terverifikasi` dalam satu transaksi database. Kuota dicek ulang saat verifikasi.
+4. **Data yang masih dipakai tidak dapat dihapus.** Jadwal yang punya pendaftaran, kursus yang punya jadwal, dan kategori yang dipakai kursus ditolak penghapusannya.
 
-```bash
-composer require laravel/boost --dev
+## ERD
 
-php artisan boost:install
+```mermaid
+erDiagram
+    KATEGORI_KURSUS ||--o{ KURSUS : memiliki
+    KURSUS ||--o{ JADWAL_KELAS : memiliki
+    USERS ||--o{ JADWAL_KELAS : "mengampu (instruktur)"
+    USERS ||--o{ PENDAFTARAN : mendaftar
+    JADWAL_KELAS ||--o{ PENDAFTARAN : dipilih
+    PENDAFTARAN ||--o| PEMBAYARAN : dibayar
+    USERS ||--o{ PEMBAYARAN : "dicatat oleh"
+
+    USERS {
+        bigint id PK
+        string name
+        string email
+        string password
+        enum role
+    }
+    KATEGORI_KURSUS {
+        bigint id PK
+        string nama
+        text deskripsi
+    }
+    KURSUS {
+        bigint id PK
+        string nama_kursus
+        text deskripsi
+        decimal harga
+        int durasi_minggu
+        string status
+        bigint kategori_kursus_id FK
+    }
+    JADWAL_KELAS {
+        bigint id PK
+        bigint kursus_id FK
+        bigint instruktur_id FK
+        string nama_kelas
+        string hari
+        time jam_mulai
+        time jam_selesai
+        int kuota
+    }
+    PENDAFTARAN {
+        bigint id PK
+        bigint user_id FK
+        bigint jadwal_kelas_id FK
+        date tanggal_daftar
+        string status
+    }
+    PEMBAYARAN {
+        bigint id PK
+        bigint pendaftaran_id FK
+        decimal jumlah_bayar
+        string metode_pembayaran
+        string status_pembayaran
+        timestamp tanggal_bayar
+        bigint dicatat_oleh FK
+    }
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Relasi: one-to-many (kategori ke kursus, kursus ke jadwal kelas, jadwal kelas ke pendaftaran) dan one-to-one (pendaftaran ke pembayaran). `pendaftaran` juga menjadi tabel penghubung many-to-many antara `users` (peserta) dan `jadwal_kelas`, dengan unique constraint pada pasangan `user_id` dan `jadwal_kelas_id`. Tabel `personal_access_tokens` (bawaan Sanctum) menyimpan token API.
 
-## Contributing
+## Instalasi dan menjalankan aplikasi
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Prasyarat: Git, PHP 8.4.1+ (dengan ekstensi umum Laravel), Composer, dan MySQL/MariaDB (misalnya Laragon atau XAMPP).
 
-## Code of Conduct
+```bash
+git clone https://github.com/radobelopa-dotcom/sistem-kursus-app.git
+cd sistem-kursus-app
+composer install
+copy .env.example .env      # Linux/macOS: cp .env.example .env
+php artisan key:generate
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Buat database kosong (contoh: `sistem_kursus`), lalu isi pengaturan database di file `.env`:
 
-## Security Vulnerabilities
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sistem_kursus
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Jalankan migration dan seeder, lalu server:
 
-## License
+```bash
+php artisan migrate:fresh --seed
+php artisan serve
+```
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Buka `http://127.0.0.1:8000`. File `.env` tidak ikut repositori; `.env.example` tidak berisi rahasia.
+
+## Akun uji (dummy)
+
+Dibuat oleh `database/seeders/DatabaseSeeder.php`.
+
+| Role | Nama | Email | Password |
+|---|---|---|---|
+| Admin | Admin Kursus | admin@kursus.test | password123 |
+| Instruktur | Budi Santoso | instruktur@kursus.test | password123 |
+| Peserta | Rina Wijaya | siswa@kursus.test | password123 |
+
 
 Seeder juga membuat contoh kursus ("English Conversation & Grammar") dan jadwal kelas, termasuk satu kelas berkuota 0 untuk menguji aturan kuota penuh.
 
@@ -79,6 +167,8 @@ Base URL: `http://127.0.0.1:8000/api`. Format data JSON. Semua endpoint di luar 
 
 | Method | Endpoint | Fungsi | Role |
 |---|---|---|---|
+| Method | Endpoint | Fungsi |
+|---|---|---|
 | POST | `/api/register` | Daftar akun baru |
 | POST | `/api/login` | Login dan mendapatkan token |
 | POST | `/api/logout` | Logout (mencabut token) |
@@ -99,6 +189,11 @@ Base URL: `http://127.0.0.1:8000/api`. Format data JSON. Semua endpoint di luar 
 | POST | `/api/pendaftaran` | Buat pendaftaran | peserta |
 | PATCH | `/api/pendaftaran/{id}/status` | Ubah status pendaftaran | admin, instruktur |
 | POST | `/api/pendaftaran/{id}/bayar` | Catat pembayaran pendaftaran | peserta (membayar sendiri) |
+| GET | `/api/pendaftaran` | Daftar pendaftaran |
+| GET | `/api/pendaftaran/{id}` | Detail pendaftaran |
+| POST | `/api/pendaftaran` | Buat pendaftaran |
+| PATCH | `/api/pendaftaran/{id}/status` | Ubah status pendaftaran |
+| POST | `/api/pendaftaran/{id}/bayar` | Catat pembayaran pendaftaran |
 
 > TODO: tambahkan kolom role yang berhak untuk tiap endpoint setelah diverifikasi di controller API (`app/Http/Controllers/Api`) dan lewat uji di Postman.
 

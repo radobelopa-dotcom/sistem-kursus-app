@@ -167,33 +167,26 @@ Base URL: `http://127.0.0.1:8000/api`. Format data JSON. Semua endpoint di luar 
 
 | Method | Endpoint | Fungsi | Role |
 |---|---|---|---|
-| Method | Endpoint | Fungsi |
-|---|---|---|
-| POST | `/api/register` | Daftar akun baru |
-| POST | `/api/login` | Login dan mendapatkan token |
-| POST | `/api/logout` | Logout (mencabut token) |
-| GET | `/api/me` | Data pengguna yang sedang login |
-| GET | `/api/user` | Data pengguna yang sedang login (bawaan Sanctum) |
-| GET | `/api/kursus` | Daftar kursus |
-| GET | `/api/kursus/{id}` | Detail kursus |
-| POST | `/api/kursus` | Tambah kursus |
-| PUT | `/api/kursus/{id}` | Ubah kursus |
-| DELETE | `/api/kursus/{id}` | Hapus kursus |
-| GET | `/api/jadwal` | Daftar jadwal kelas |
-| GET | `/api/jadwal/{id}` | Detail jadwal kelas |
-| POST | `/api/jadwal` | Tambah jadwal kelas |
-| PUT | `/api/jadwal/{id}` | Ubah jadwal kelas |
-| DELETE | `/api/jadwal/{id}` | Hapus jadwal kelas |
+| POST | `/api/register` | Daftar akun baru | publik (tanpa token)
+| POST | `/api/login` | Login dan mendapatkan token | publik (tanpa token)
+| POST | `/api/logout` | Logout (mencabut token) | semua role (peserta, instruktur, admin)
+| GET | `/api/me` | Data pengguna yang sedang login | semua role
+| GET | `/api/user` | Data pengguna yang sedang login (bawaan Sanctum) | semua role
+| GET | `/api/kursus` | Daftar kursus | semua role
+| GET | `/api/kursus/{id}` | Detail kursus | semua role
+| POST | `/api/kursus` | Tambah kursus | admin, instruktur
+| PUT | `/api/kursus/{id}` | Ubah kursus | admin, instruktur
+| DELETE | `/api/kursus/{id}` | Hapus kursus | admin, instruktur
+| GET | `/api/jadwal` | Daftar jadwal kelas | semua role
+| GET | `/api/jadwal/{id}` | Detail jadwal kelas | semua role
+| POST | `/api/jadwal` | Tambah jadwal kelas | admin, instruktur
+| PUT | `/api/jadwal/{id}` | Ubah jadwal kelas | admin, instruktur
+| DELETE | `/api/jadwal/{id}` | Hapus jadwal kelas | admin, instruktur
 | GET | `/api/pendaftaran` | Daftar pendaftaran | peserta, admin |
 | GET | `/api/pendaftaran/{id}` | Detail pendaftaran | peserta (milik sendiri), admin |
 | POST | `/api/pendaftaran` | Buat pendaftaran | peserta |
 | PATCH | `/api/pendaftaran/{id}/status` | Ubah status pendaftaran | admin, instruktur |
 | POST | `/api/pendaftaran/{id}/bayar` | Catat pembayaran pendaftaran | peserta (membayar sendiri) |
-| GET | `/api/pendaftaran` | Daftar pendaftaran |
-| GET | `/api/pendaftaran/{id}` | Detail pendaftaran |
-| POST | `/api/pendaftaran` | Buat pendaftaran |
-| PATCH | `/api/pendaftaran/{id}/status` | Ubah status pendaftaran |
-| POST | `/api/pendaftaran/{id}/bayar` | Catat pembayaran pendaftaran |
 
 > TODO: tambahkan kolom role yang berhak untuk tiap endpoint setelah diverifikasi di controller API (`app/Http/Controllers/Api`) dan lewat uji di Postman.
 

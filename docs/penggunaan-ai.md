@@ -10,13 +10,13 @@ Isi catatan ini dengan jujur sesuai yang benar-benar terjadi pada masing-masing 
 
 | Anggota / tanggal | Alat dan tujuan | Bagian yang digunakan | Verifikasi / hasil |
 |---|---|---|---|
-| Satriah / TODO | Asisten AI (Claude): menyiapkan lingkungan (Laragon, versi PHP, Composer, Git) dan memecahkan error instalasi | Langkah instalasi dan konfigurasi `.env` | Dijalankan sendiri; `php -v`, `composer install`, `php artisan migrate` berhasil |
-| Satriah / TODO | Asisten AI (Claude): kerangka kode login, logout, Form Request, dan middleware role | AuthController, LoginRequest, CekRole, route dan view login | Dicek sintaks dengan `php -l`; diuji di browser: login gagal, form kosong, login benar, 403 untuk role salah |
-| Satriah / TODO | Asisten AI (Claude): kerangka controller pendaftaran dan aturan bisnis kuota | PendaftaranController, StorePendaftaranRequest, view pendaftaran | Diuji manual: pendaftaran berhasil, daftar ganda ditolak, kuota penuh ditolak |
-| Satriah / TODO | Asisten AI (Claude): kerangka verifikasi pembayaran dengan transaksi database | PembayaranController, StorePembayaranRequest, view admin pembayaran | Diuji manual: pembayaran dicatat, status menjadi terverifikasi, peserta mendapat 403 di halaman admin |
-| Satriah / TODO | Asisten AI (Claude): kerangka CRUD jadwal kelas, kursus, dan kategori | Controller, Form Request, view, dan route resource | Diuji manual: tambah, ubah, hapus, validasi, hapus data yang masih dipakai ditolak, 403 untuk peserta |
-| Satriah / TODO | Asisten AI (Claude): menjelaskan pesan error dan mencari penyebabnya | Perbaikan import `BelongsTo` dan `$fillable` pada model Kursus | Error hilang; kategori tersimpan saat diuji |
-| Satriah / TODO | Asisten AI (Claude): menyusun dokumentasi | Draf README, gambar ERD dari kode Mermaid, catatan presentasi, PRD UAS | Isi dicocokkan dengan kode dan database yang sebenarnya, lalu diperbaiki |
+| Satriah / 29-11-2026 | Asisten AI (Claude): menyiapkan lingkungan (Laragon, versi PHP, Composer, Git) dan memecahkan error instalasi | Langkah instalasi dan konfigurasi `.env` | Dijalankan sendiri; `php -v`, `composer install`, `php artisan migrate` berhasil |
+| Satriah / 1-12-2026 | Asisten AI (Claude): kerangka kode login, logout, Form Request, dan middleware role | AuthController, LoginRequest, CekRole, route dan view login | Dicek sintaks dengan `php -l`; diuji di browser: login gagal, form kosong, login benar, 403 untuk role salah |
+| Satriah / 1-12-2026 | Asisten AI (Claude): kerangka controller pendaftaran dan aturan bisnis kuota | PendaftaranController, StorePendaftaranRequest, view pendaftaran | Diuji manual: pendaftaran berhasil, daftar ganda ditolak, kuota penuh ditolak |
+| Satriah / 1-12-2026 | Asisten AI (Claude): kerangka verifikasi pembayaran dengan transaksi database | PembayaranController, StorePembayaranRequest, view admin pembayaran | Diuji manual: pembayaran dicatat, status menjadi terverifikasi, peserta mendapat 403 di halaman admin |
+| Satriah / 1-12-2026 s.d 2-12-2026 | Asisten AI (Claude): kerangka CRUD jadwal kelas, kursus, dan kategori | Controller, Form Request, view, dan route resource | Diuji manual: tambah, ubah, hapus, validasi, hapus data yang masih dipakai ditolak, 403 untuk peserta |
+| Satriah / 2-12-2026 | Asisten AI (Claude): menjelaskan pesan error dan mencari penyebabnya | Perbaikan import `BelongsTo` dan `$fillable` pada model Kursus | Error hilang; kategori tersimpan saat diuji |
+| Satriah / 2-12-2026 s.d 11-12-2026 | Asisten AI (Claude): menyusun dokumentasi | Draf README, gambar ERD dari kode Mermaid, catatan presentasi, PRD UAS | Isi dicocokkan dengan kode dan database yang sebenarnya, lalu diperbaiki |
 
 Catatan pemahaman: bagian di atas dipelajari dan dapat dijelaskan sendiri (alur login dan sesi, perbedaan 401 dan 403, aturan kuota, transaksi pada verifikasi pembayaran, alasan data yang masih dipakai tidak boleh dihapus).
 

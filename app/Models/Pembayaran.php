@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Pembayaran extends Model
 {
     protected $table = 'pembayaran';
+    public const STATUS_LUNAS = 'lunas';
 
     public function pendaftaran(): BelongsTo
     {

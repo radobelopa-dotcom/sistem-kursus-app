@@ -25,6 +25,23 @@ class JadwalKelas extends Model
         return $this->hasMany(Pendaftaran::class, 'jadwal_kelas_id');
     }
 
+    public function jumlahTerisi(): int
+    {
+        return $this->pendaftarans()
+            ->where('status', Pendaftaran::STATUS_TERVERIFIKASI)
+            ->count();
+    }
+
+    public function sisaKuota(): int
+    {
+        return max(0, (int) $this->kuota - $this->jumlahTerisi());
+    }
+
+    public function kuotaPenuh(): bool
+    {
+        return $this->sisaKuota() === 0;
+
+    }
     protected $fillable = [
         'kursus_id',
         'instruktur_id',

@@ -15,15 +15,12 @@ class PendaftaranController extends Controller
 
         return view('pendaftaran.create', compact('jadwals'));
     }
+    
     public function store(StorePendaftaranRequest $request): RedirectResponse
     {
         $jadwal = JadwalKelas::findOrFail($request->jadwal_kelas_id);
 
-        $terisi = $jadwal->pendaftarans()
-            ->where('status', 'terverifikasi')
-            ->count();
-
-        if ($terisi >= $jadwal->kuota) {
+        if ($jadwal->kuotaPenuh()) {
             return back()->withErrors([
                 'jadwal_kelas_id' => 'Kuota kelas sudah penuh.',
             ]);
@@ -33,7 +30,7 @@ class PendaftaranController extends Controller
             'user_id'         => $request->user()->id,
             'jadwal_kelas_id' => $jadwal->id,
             'tanggal_daftar'  => now()->toDateString(),
-            'status'          => 'menunggu',
+            'status'          => Pendaftaran::STATUS_MENUNGGU,
         ]);
 
         return redirect()->route('dashboard')

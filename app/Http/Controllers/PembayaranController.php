@@ -15,7 +15,7 @@ class PembayaranController extends Controller
     public function index(): View
     {
         $pendaftarans = Pendaftaran::with(['user', 'jadwalKelas', 'pembayaran'])
-            ->where('status', 'menunggu')
+            ->where('status', Pendaftaran::STATUS_MENUNGGU)
             ->latest()
             ->get();
 
@@ -24,18 +24,16 @@ class PembayaranController extends Controller
 
     public function store(StorePembayaranRequest $request, Pendaftaran $pendaftaran): RedirectResponse
     {
-        if ($pendaftaran->status !== 'menunggu') {
+        if ($pendaftaran->status !== Pendaftaran::STATUS_MENUNGGU) {
             return back()->withErrors(['pendaftaran' => 'Pendaftaran ini sudah diproses.']);
         }
 
         $berhasil = DB::transaction(function () use ($request, $pendaftaran) {
             $jadwal = JadwalKelas::lockForUpdate()->findOrFail($pendaftaran->jadwal_kelas_id);
 
-            $terisi = Pendaftaran::where('jadwal_kelas_id', $jadwal->id)
-                ->where('status', 'terverifikasi')
-                ->count();
+            
 
-            if ($terisi >= $jadwal->kuota) {
+            if ($jadwal->kuotaPenuh()) {
                 return false;
             }
 
@@ -52,7 +50,7 @@ class PembayaranController extends Controller
                 );
             });
 
-            $pendaftaran->update(['status' => 'terverifikasi']);
+            $pendaftaran->update(['status' => Pendaftaran::STATUS_TERVERIFIKASI]);
 
             return true;
         });

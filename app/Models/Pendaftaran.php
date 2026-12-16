@@ -9,6 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class Pendaftaran extends Model
 {
     protected $table = 'pendaftaran';
+    
+    public const STATUS_MENUNGGU = 'menunggu';
+    public const STATUS_TERVERIFIKASI = 'terverifikasi';
 
     public function user(): BelongsTo
     {

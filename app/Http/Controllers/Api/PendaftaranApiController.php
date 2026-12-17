@@ -3,10 +3,11 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Models\Pembayaran;
+use App\Exceptions\AturanBisnisException;
+use App\Http\Requests\StorePembayaranRequest;
+use App\Services\PendaftaranService;
 use App\Models\Pendaftaran;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class PendaftaranApiController extends Controller
 {
@@ -99,40 +100,9 @@ class PendaftaranApiController extends Controller
         ], 201);
     }
 
-    public function updateStatus(Request $request, int $id)
-    {
-        if (! $this->isAdminOrPengajar($request)) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Akses ditolak. Hanya admin atau pengajar yang dapat mengubah status pendaftaran.',
-            ], 403);
-        }
+    
 
-        $pendaftaran = Pendaftaran::find($id);
-
-        if (! $pendaftaran) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Data pendaftaran tidak ditemukan.',
-            ], 404);
-        }
-
-        $validated = $request->validate([
-            'status' => ['required', 'string', 'max:50'],
-        ]);
-
-        $pendaftaran->update([
-            'status' => $validated['status'],
-        ]);
-
-        return response()->json([
-            'status'  => 'success',
-            'message' => 'Status pendaftaran berhasil diperbarui.',
-            'data'    => $pendaftaran->fresh(),
-        ], 200);
-    }
-
-    public function bayar(Request $request, int $id)
+    public function bayar(StorePembayaranRequest $request, int $id, PendaftaranService $service)
     {
         $pendaftaran = Pendaftaran::find($id);
 
@@ -143,46 +113,24 @@ class PendaftaranApiController extends Controller
             ], 404);
         }
 
-        if (! $this->isAdminOrPengajar($request) && (int) $pendaftaran->user_id !== (int) $request->user()->id) {
+        try {
+            $service->verifikasiPembayaran(
+                $pendaftaran,
+                (float) $request->jumlah_bayar,
+                $request->metode_pembayaran,
+                $request->user()
+            );
+        } catch (AturanBisnisException $e) {
             return response()->json([
                 'status'  => 'error',
-                'message' => 'Akses ditolak.',
-            ], 403);
+                'message' => $e->getMessage(),
+            ], $e->getCode());
         }
-
-        $validated = $request->validate([
-            'jumlah_bayar'      => ['required', 'numeric', 'min:0'],
-            'metode_pembayaran' => ['required', 'string', 'max:50'],
-            'status_pembayaran' => ['nullable', 'string', 'max:50'],
-            'tanggal_bayar'     => ['nullable', 'date'],
-        ]);
-
-        $pembayaran = DB::transaction(function () use ($request, $pendaftaran, $validated) {
-            $statusBayar = $validated['status_pembayaran'] ?? 'lunas';
-
-            $record = Pembayaran::create([
-                'pendaftaran_id'    => $pendaftaran->id,
-                'jumlah_bayar'      => $validated['jumlah_bayar'],
-                'metode_pembayaran' => $validated['metode_pembayaran'],
-                'status_pembayaran' => $statusBayar,
-                'tanggal_bayar'     => $validated['tanggal_bayar'] ?? now()->toDateString(),
-                'dicatat_oleh'      => $request->user()->id,
-            ]);
-
-            if (in_array(strtolower($statusBayar), ['lunas', 'paid', 'berhasil', 'dikonfirmasi'], true)) {
-                $pendaftaran->update(['status' => 'dikonfirmasi']);
-            }
-
-            return $record;
-        });
 
         return response()->json([
             'status'  => 'success',
-            'message' => 'Pembayaran berhasil dicatat.',
-            'data'    => [
-                'pendaftaran' => $pendaftaran->fresh(),
-                'pembayaran'  => $pembayaran,
-            ],
+            'message' => 'Pembayaran dicatat, pendaftaran terverifikasi.',
+            'data'    => $pendaftaran->fresh()->load('pembayaran'),
         ], 201);
     }
 }

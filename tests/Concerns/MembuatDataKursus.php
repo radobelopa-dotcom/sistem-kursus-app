@@ -11,7 +11,7 @@ trait MembuatDataKursus
 {
     protected function buatJadwal(int $kuota = 20): JadwalKelas
     {
-        $kursus = Kursus::create(['nama_kursus' => 'English Dasar']);
+        $kursus = Kursus::create(['nama_kursus' => 'English Dasar ' . uniqid()]);
         $instruktur = User::factory()->create(['role' => 'instruktur']);
 
         return JadwalKelas::create([

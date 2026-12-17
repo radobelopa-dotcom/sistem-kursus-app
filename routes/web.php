@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JadwalKelasController;
 use App\Http\Controllers\KategoriKursusController;
 use App\Http\Controllers\KursusController;
+use App\Http\Controllers\InstrukturController;
 
 Route::get('/', fn () => redirect()->route('dashboard'));
 
@@ -23,7 +24,11 @@ Route::middleware('auth')->group(function () {
         Route::get('/pendaftaran', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
         Route::post('/pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
     });
-
+    
+    Route::middleware('role:instruktur')->prefix('instruktur')->name('instruktur.')->group(function () {
+        Route::get('/kelas', [InstrukturController::class, 'kelasSaya'])->name('kelas.index');
+    });
+    
     Route::middleware('role:admin')->prefix('admin')->name('admin.')->group(function () {
         Route::get('/pembayaran', [PembayaranController::class, 'index'])->name('pembayaran.index');
         Route::post('/pendaftaran/{pendaftaran}/bayar', [PembayaranController::class, 'store'])->name('pembayaran.store');

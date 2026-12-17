@@ -39,4 +39,16 @@ class AlurPendaftaranTest extends TestCase
         $response->assertSessionHasErrors(['jadwal_kelas_id' => 'Kuota kelas sudah penuh.']);
         $this->assertDatabaseMissing('pendaftaran', ['user_id' => $peserta->id]);
     }
+
+    public function test_daftar_ganda_di_kelas_yang_sama_ditolak(): void
+    {
+        $jadwal = $this->buatJadwal(kuota: 5);
+        $pendaftaran = $this->buatPendaftaran($jadwal);
+
+        $this->actingAs($pendaftaran->user)
+            ->post(route('pendaftaran.store'), ['jadwal_kelas_id' => $jadwal->id])
+            ->assertSessionHasErrors(['jadwal_kelas_id' => 'Anda sudah terdaftar di kelas ini.']);
+
+        $this->assertDatabaseCount('pendaftaran', 1);
+    }
 }

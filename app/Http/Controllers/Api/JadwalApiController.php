@@ -5,23 +5,16 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\JadwalKelas;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class JadwalApiController extends Controller
 {
-    private function isAdminOrPengajar(Request $request): bool
-    {
-        return in_array($request->user()?->role, ['admin', 'pengajar', 'instruktur'], true);
-    }
-
     public function index(Request $request)
     {
-        $query = JadwalKelas::query();
-
-        if ($request->filled('kursus_id')) {
-            $query->where('kursus_id', $request->integer('kursus_id'));
-        }
-
-        $jadwal = $query->latest()->get();
+        $jadwal = JadwalKelas::with(['kursus:id,nama_kursus', 'instruktur:id,name'])
+            ->when($request->filled('kursus_id'), fn ($q) => $q->where('kursus_id', $request->integer('kursus_id')))
+            ->latest()
+            ->get();
 
         return response()->json([
             'status'  => 'success',
@@ -32,7 +25,7 @@ class JadwalApiController extends Controller
 
     public function show(int $id)
     {
-        $jadwal = JadwalKelas::find($id);
+        $jadwal = JadwalKelas::with(['kursus:id,nama_kursus', 'instruktur:id,name'])->find($id);
 
         if (! $jadwal) {
             return response()->json([
@@ -50,25 +43,15 @@ class JadwalApiController extends Controller
 
     public function store(Request $request)
     {
-        if (! $this->isAdminOrPengajar($request)) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Akses ditolak. Hanya admin atau pengajar yang dapat menambah jadwal kelas.',
-            ], 403);
-        }
-
         $validated = $request->validate([
-            'kursus_id'       => ['required', 'integer', 'exists:kursus,id'],
-            'hari'            => ['required', 'string', 'max:50'],
-            'jam_mulai'       => ['required', 'string', 'max:20'],
-            'jam_selesai'     => ['nullable', 'string', 'max:20'],
-            'tanggal_mulai'   => ['nullable', 'date'],
-            'tanggal_selesai' => ['nullable', 'date'],
-            'kuota'           => ['nullable', 'integer', 'min:1'],
-            'nama_kelas'      => ['nullable', 'string', 'max:255'],
+            'kursus_id'     => ['required', 'integer', 'exists:kursus,id'],
+            'instruktur_id' => ['required', 'integer', Rule::exists('users', 'id')->where('role', 'instruktur')],
+            'nama_kelas'    => ['required', 'string', 'max:255'],
+            'hari'          => ['required', 'string', 'max:50'],
+            'jam_mulai'     => ['required', 'date_format:H:i,H:i:s'],
+            'jam_selesai'   => ['required', 'date_format:H:i,H:i:s', 'after:jam_mulai'],
+            'kuota'         => ['sometimes', 'integer', 'min:1'],
         ]);
-
-        $validated['instruktur_id'] = $request->user()->id;
 
         $jadwal = JadwalKelas::create($validated);
 
@@ -81,13 +64,6 @@ class JadwalApiController extends Controller
 
     public function update(Request $request, int $id)
     {
-        if (! $this->isAdminOrPengajar($request)) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Akses ditolak. Hanya admin atau pengajar yang dapat mengubah jadwal kelas.',
-            ], 403);
-        }
-
         $jadwal = JadwalKelas::find($id);
 
         if (! $jadwal) {
@@ -98,11 +74,13 @@ class JadwalApiController extends Controller
         }
 
         $validated = $request->validate([
-            'kursus_id'       => ['sometimes', 'integer', 'exists:kursus,id'],
-            'tanggal_mulai'   => ['sometimes', 'nullable', 'date'],
-            'tanggal_selesai' => ['sometimes', 'nullable', 'date'],
-            'kuota'           => ['sometimes', 'nullable', 'integer', 'min:1'],
-            'nama_kelas'      => ['sometimes', 'nullable', 'string', 'max:255'],
+            'kursus_id'     => ['sometimes', 'integer', 'exists:kursus,id'],
+            'instruktur_id' => ['sometimes', 'integer', Rule::exists('users', 'id')->where('role', 'instruktur')],
+            'nama_kelas'    => ['sometimes', 'required', 'string', 'max:255'],
+            'hari'          => ['sometimes', 'required', 'string', 'max:50'],
+            'jam_mulai'     => ['sometimes', 'date_format:H:i,H:i:s'],
+            'jam_selesai'   => ['sometimes', 'date_format:H:i,H:i:s'],
+            'kuota'         => ['sometimes', 'integer', 'min:1'],
         ]);
 
         $jadwal->update($validated);
@@ -114,15 +92,8 @@ class JadwalApiController extends Controller
         ], 200);
     }
 
-    public function destroy(Request $request, int $id)
+    public function destroy(int $id)
     {
-        if (! $this->isAdminOrPengajar($request)) {
-            return response()->json([
-                'status'  => 'error',
-                'message' => 'Akses ditolak. Hanya admin atau pengajar yang dapat menghapus jadwal kelas.',
-            ], 403);
-        }
-
         $jadwal = JadwalKelas::find($id);
 
         if (! $jadwal) {

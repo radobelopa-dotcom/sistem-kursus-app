@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Builder;
 
 class JadwalKelas extends Model
 {
@@ -34,7 +35,7 @@ class JadwalKelas extends Model
 
     public function sisaKuota(): int
     {
-        return max(0, (int) $this->kuota - $this->jumlahTerisi());
+        return $this->sisa_kuota;
     }
 
     public function kuotaPenuh(): bool
@@ -51,4 +52,20 @@ class JadwalKelas extends Model
         'jam_selesai',
         'kuota',
     ];
+
+    public function getSisaKuotaAttribute(): int
+    {
+        $terisi = array_key_exists('terisi_count', $this->attributes)
+            ? (int) $this->attributes['terisi_count']
+            : $this->jumlahTerisi();
+
+        return max(0, (int) $this->kuota - $terisi);
+    }
+
+    public function scopeDenganTerisi(Builder $query): Builder
+    {
+        return $query->withCount([
+            'pendaftarans as terisi_count' => fn ($q) => $q->where('status', Pendaftaran::STATUS_TERVERIFIKASI),
+        ]);
+    }
 }

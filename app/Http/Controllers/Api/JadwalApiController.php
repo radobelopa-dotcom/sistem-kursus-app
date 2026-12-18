@@ -12,9 +12,11 @@ class JadwalApiController extends Controller
     public function index(Request $request)
     {
         $jadwal = JadwalKelas::with(['kursus:id,nama_kursus', 'instruktur:id,name'])
+            ->denganTerisi()
             ->when($request->filled('kursus_id'), fn ($q) => $q->where('kursus_id', $request->integer('kursus_id')))
             ->latest()
-            ->get();
+            ->get()
+            ->append('sisa_kuota');
 
         return response()->json([
             'status'  => 'success',
@@ -25,7 +27,9 @@ class JadwalApiController extends Controller
 
     public function show(int $id)
     {
-        $jadwal = JadwalKelas::with(['kursus:id,nama_kursus', 'instruktur:id,name'])->find($id);
+        $jadwal = JadwalKelas::with(['kursus:id,nama_kursus', 'instruktur:id,name'])
+            ->denganTerisi()
+            ->find($id);
 
         if (! $jadwal) {
             return response()->json([
@@ -33,6 +37,8 @@ class JadwalApiController extends Controller
                 'message' => 'Jadwal kelas tidak ditemukan.',
             ], 404);
         }
+
+        $jadwal->append('sisa_kuota');
 
         return response()->json([
             'status'  => 'success',

@@ -24,10 +24,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/jadwal', [JadwalApiController::class, 'index']);
     Route::get('/jadwal/{id}', [JadwalApiController::class, 'show']);
 
-    // Pendaftaran: peserta mendaftar dan melihat pendaftarannya sendiri
+    // Pendaftaran: baca, dibatasi menurut role di controller
     Route::get('/pendaftaran', [PendaftaranApiController::class, 'index']);
     Route::get('/pendaftaran/{id}', [PendaftaranApiController::class, 'show']);
-    Route::post('/pendaftaran', [PendaftaranApiController::class, 'store']);
+    
+    // Hanya peserta yang mendaftar
+    Route::middleware('role:peserta')->group(function () {
+        Route::post('/pendaftaran', [PendaftaranApiController::class, 'store']);
+    });
 
     // Khusus admin
     Route::middleware('role:admin')->group(function () {

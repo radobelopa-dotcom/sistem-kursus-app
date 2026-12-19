@@ -84,6 +84,7 @@
             tombol.disabled = true;
         } else if (penuh) {
             tombol.textContent = 'Kuota penuh';
+            tombol.className = 'btn btn-outline-secondary mt-auto';
             tombol.disabled = true;
         } else {
             tombol.addEventListener('click', () => daftar(jadwal, tombol));

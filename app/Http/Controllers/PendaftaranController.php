@@ -11,9 +11,7 @@ class PendaftaranController extends Controller
 {
     public function create(): View
     {
-        $jadwals = JadwalKelas::with(['kursus', 'instruktur'])->get();
-
-        return view('pendaftaran.create', compact('jadwals'));
+        return view('pendaftaran.create');
     }
     
     public function store(StorePendaftaranRequest $request): RedirectResponse

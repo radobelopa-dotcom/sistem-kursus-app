@@ -25,7 +25,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('kursus', function (Blueprint $table) {
-            $table->dropConstrainedForeignId('kategori_kurus_id');
+            $table->dropConstrainedForeignId('kategori_kursus_id');
         });
     }
 };

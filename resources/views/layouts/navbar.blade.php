@@ -17,6 +17,10 @@
                     <a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}"
                        href="{{ route('dashboard') }}">Dashboard</a>
                 </li>
+                <li class="nav-item">
+                     <a class="nav-link {{ request()->routeIs('pendaftaran-saya.*') ? 'active' : '' }}"
+                        href="{{ route('pendaftaran-saya.index') }}">Pendaftaran Saya</a>
+                </li>
 
                 @if ($user->role === 'peserta')
                     <li class="nav-item">

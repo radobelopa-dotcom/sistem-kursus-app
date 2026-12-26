@@ -23,6 +23,7 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:peserta')->group(function () {
         Route::get('/pendaftaran', [PendaftaranController::class, 'create'])->name('pendaftaran.create');
         Route::post('/pendaftaran', [PendaftaranController::class, 'store'])->name('pendaftaran.store');
+        Route::get('/pendaftaran-saya', fn () => view('pendaftaran.saya'))->name('pendaftaran-saya.index');
     });
     
     Route::middleware('role:instruktur')->prefix('instruktur')->name('instruktur.')->group(function () {

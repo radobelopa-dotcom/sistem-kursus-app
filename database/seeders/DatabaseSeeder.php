@@ -17,26 +17,34 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        // Kata sandi akun uji. Di produksi WAJIB diisi lewat SEED_PASSWORD di .env;
+        // di lokal boleh dikosongkan (memakai password123).
+        $password = env('SEED_PASSWORD', app()->isProduction() ? null : 'password123');
+
+        if (blank($password)) {
+            throw new \RuntimeException('SEED_PASSWORD belum diisi di .env.');
+        }
+
         // User::factory(10)->create();
 
         $admin = User::create([
             'name' => 'Admin Kursus',
             'email' => 'admin@kursus.test',
-            'password' => hash::make('password123'),
+            'password' => Hash::make($password),
             'role' => 'admin',
         ]);
 
         $instruktur = User::create([
             'name' => 'Budi Santoso',
             'email' => 'instruktur@kursus.test',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make($password),
             'role' => 'instruktur'
         ]);
 
         $siswa = User::create([
             'name' => 'Rina Wijaya',
             'email' => 'siswa@kursus.test',
-            'password' => Hash::make('password123'),
+            'password' => Hash::make($password),
             'role' => 'peserta'
         ]);
 
@@ -82,7 +90,7 @@ class DatabaseSeeder extends Seeder
             'user_id' => $siswa->id,
             'jadwal_kelas_id' => $jadwal->id,
             'tanggal_daftar' => now()->toDateString(),
-            'status' => 'dikonfirmasi',
+            'status' => 'terverifikasi',
         ]);
 
         Pembayaran::create([

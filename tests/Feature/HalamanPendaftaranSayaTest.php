@@ -20,6 +20,7 @@ class HalamanPendaftaranSayaTest extends TestCase
         $this->actingAs($peserta)
             ->get(route('pendaftaran-saya.index'))
             ->assertOk()
+            ->assertSee(route('pendaftaran-saya.index'), false)
             ->assertSee('id="daftar-pendaftaran"', false)
             ->assertSee('js/api.js', false)
             ->assertSee('js/pendaftaran-saya.js', false);
@@ -32,6 +33,16 @@ class HalamanPendaftaranSayaTest extends TestCase
         $this->actingAs($instruktur)
             ->get(route('pendaftaran-saya.index'))
             ->assertForbidden();
+    }
+
+        public function test_menu_pendaftaran_saya_tidak_tampil_untuk_instruktur(): void
+    {
+        $instruktur = User::factory()->create(['role' => 'instruktur']);
+
+        $this->actingAs($instruktur)
+            ->get(route('instruktur.kelas.index'))
+            ->assertOk()
+            ->assertDontSee(route('pendaftaran-saya.index'), false);
     }
 
     // TANTANGAN (opsional): tulis satu tes lagi untuk tamu yang belum login.

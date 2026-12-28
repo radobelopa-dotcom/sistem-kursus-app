@@ -19,6 +19,13 @@
 
     <p id="status-kosong" class="text-muted d-none">Belum ada kelas yang dibuka.</p>
 
+    <div id="area-filter" class="input-group mb-3 d-none">
+        <input type="search" id="cari-kelas" class="form-control" placeholder="Cari kelas, kursus, hari, atau instruktur" aria-label="Cari kelas">
+        <button type="button" id="hapus-filter" class="btn btn-outline-secondary">Hapus filter</button>
+    </div>
+
+    <p id="status-tidak-cocok" class="text-muted d-none">Tidak ada kelas yang cocok dengan pencarian.</p>
+
     <div id="daftar-kelas" class="row g-3 d-none"></div>
 @endsection
 

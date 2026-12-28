@@ -22,6 +22,17 @@ class HalamanDaftarKelasTest extends TestCase
             ->assertSee('js/daftar-kelas.js', false);
     }
 
+    public function test_halaman_daftar_kelas_memiliki_pencarian(): void
+    {
+        $peserta = User::factory()->create(['role' => 'peserta']);
+
+        $this->actingAs($peserta)
+            ->get(route('pendaftaran.create'))
+            ->assertOk()
+            ->assertSee('id="cari-kelas"', false)
+            ->assertSee('id="hapus-filter"', false);
+    }
+
     public function test_instruktur_tidak_dapat_membuka_halaman_daftar_kelas(): void
     {
         $instruktur = User::factory()->create(['role' => 'instruktur']);

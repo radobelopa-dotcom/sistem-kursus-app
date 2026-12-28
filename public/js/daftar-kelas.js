@@ -7,6 +7,10 @@
         daftar: document.getElementById('daftar-kelas'),
         notifikasi: document.getElementById('notifikasi'),
         cobaLagi: document.getElementById('tombol-coba-lagi'),
+        areaFilter: document.getElementById('area-filter'),
+        cari: document.getElementById('cari-kelas'),
+        hapusFilter: document.getElementById('hapus-filter'),
+        tidakCocok: document.getElementById('status-tidak-cocok'),
     };
 
     let sudahDaftar = new Set();
@@ -16,6 +20,22 @@
         el.gagal.classList.toggle('d-none', keadaan !== 'gagal');
         el.kosong.classList.toggle('d-none', keadaan !== 'kosong');
         el.daftar.classList.toggle('d-none', keadaan !== 'daftar');
+        el.areaFilter.classList.toggle('d-none', keadaan !== 'daftar');
+        el.tidakCocok.classList.add('d-none');
+    }
+
+    // Menyembunyikan kartu yang tidak cocok, tanpa meminta data lagi ke server.
+    function saring() {
+        const kata = el.cari.value.trim().toLowerCase();
+        let jumlahCocok = 0;
+
+        Array.from(el.daftar.children).forEach((kolom) => {
+            const cocok = kolom.dataset.cari.includes(kata);
+            kolom.classList.toggle('d-none', !cocok);
+            if (cocok) jumlahCocok++;
+        });
+
+        el.tidakCocok.classList.toggle('d-none', el.daftar.children.length === 0 || jumlahCocok > 0);
     }
 
     function buat(tag, kelas, teks) {
@@ -62,6 +82,13 @@
         const kolom = buat('div', 'col-md-6 col-lg-4');
         const card = buat('div', 'card h-100');
         const isi = buat('div', 'card-body d-flex flex-column');
+
+        kolom.dataset.cari = [
+            jadwal.nama_kelas,
+            jadwal.kursus ? jadwal.kursus.nama_kursus : '',
+            jadwal.hari,
+            jadwal.instruktur ? jadwal.instruktur.name : '',
+        ].join(' ').toLowerCase();
 
         isi.appendChild(buat('h2', 'h6', jadwal.nama_kelas));
         isi.appendChild(buat('p', 'text-muted mb-1', jadwal.kursus ? jadwal.kursus.nama_kursus : '-'));
@@ -113,6 +140,7 @@
             jadwal.data.forEach((j) => el.daftar.appendChild(kartu(j)));
 
             tampilkan(jadwal.data.length === 0 ? 'kosong' : 'daftar');
+            saring();
         } catch (galat) {
             el.pesanGagal.textContent = pesanGalat(galat);
             tampilkan('gagal');
@@ -120,5 +148,11 @@
     }
 
     el.cobaLagi.addEventListener('click', muat);
+    el.cari.addEventListener('input', saring);
+    el.hapusFilter.addEventListener('click', () => {
+        el.cari.value = '';
+        saring();
+        el.cari.focus();
+    });
     muat();
 })();

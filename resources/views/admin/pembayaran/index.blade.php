@@ -1,56 +1,34 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Verifikasi Pembayaran</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-<div class="container py-4">
-    <a href="{{ route('dashboard') }}" class="btn btn-link px-0">&larr; Kembali</a>
-    <h4 class="mb-3">Verifikasi Pembayaran</h4>
+@extends('layouts.app')
 
-    @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            @foreach ($errors->all() as $error)
-                <div>{{ $error }}</div>
-            @endforeach
+@section('title', 'Verifikasi Pembayaran')
+
+@section('content')
+    <h1 class="h4 mb-3">Verifikasi Pembayaran</h1>
+
+    @forelse ($pendaftarans as $p)
+        <div class="card mb-3">
+            <div class="card-body">
+                <h2 class="h6 mb-1">{{ $p->user->name }}</h2>
+                <p class="text-muted mb-3">{{ $p->jadwalKelas->nama_kelas }} &middot; Daftar: {{ $p->tanggal_daftar }}</p>
+
+                <form method="POST" action="{{ route('admin.pembayaran.store', $p) }}" class="row g-2">
+                    @csrf
+                    <div class="col-12 col-md-5">
+                        <input type="number" name="jumlah_bayar" class="form-control" placeholder="Jumlah" aria-label="Jumlah bayar" min="1" required>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <select name="metode_pembayaran" class="form-select" aria-label="Metode pembayaran">
+                            <option value="tunai">Tunai</option>
+                            <option value="transfer">Transfer</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <button class="btn btn-success w-100">Catat</button>
+                    </div>
+                </form>
+            </div>
         </div>
-    @endif
-
-    <div class="table-responsive">
-        <table class="table table-bordered bg-white align-middle">
-            <thead>
-                <tr><th>Peserta</th><th>Kelas</th><th>Tanggal Daftar</th><th>Catat Pembayaran</th></tr>
-            </thead>
-            <tbody>
-            @forelse ($pendaftarans as $p)
-                <tr>
-                    <td>{{ $p->user->name }}</td>
-                    <td>{{ $p->jadwalKelas->nama_kelas }}</td>
-                    <td>{{ $p->tanggal_daftar }}</td>
-                    <td>
-                        <form method="POST" action="{{ route('admin.pembayaran.store', $p) }}" class="d-flex gap-2">
-                            @csrf
-                            <input type="number" name="jumlah_bayar" class="form-control form-control-sm" placeholder="Jumlah" min="1" required>
-                            <select name="metode_pembayaran" class="form-select form-select-sm">
-                                <option value="tunai">Tunai</option>
-                                <option value="transfer">Transfer</option>
-                            </select>
-                            <button class="btn btn-sm btn-success">Catat</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="4" class="text-center">Tidak ada pendaftaran yang menunggu.</td></tr>
-            @endforelse
-            </tbody>
-        </table>
-    </div>
-</div>
-</body>
-</html>
+    @empty
+        <p class="text-muted">Tidak ada pendaftaran yang menunggu.</p>
+    @endforelse
+@endsection

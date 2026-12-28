@@ -17,6 +17,9 @@
     @if (auth()->user()->role === 'peserta')
         <a href="{{ route('pendaftaran.create') }}" class="btn btn-primary mb-3">Daftar Kelas</a>
     @endif
+    @if (auth()->user()->role === 'instruktur')
+        <a href="{{ route('instruktur.kelas.index') }}" class="btn btn-primary mb-3">Kelas Saya</a>
+    @endif
     @if (auth()->user()->role === 'admin')
         <a href="{{ route('admin.pembayaran.index') }}" class="btn btn-success mb-3">Verifikasi Pembayaran</a>
         <a href="{{ route('admin.jadwal.index') }}" class="btn btn-outline-primary mb-3">Kelola Jadwal Kelas</a>

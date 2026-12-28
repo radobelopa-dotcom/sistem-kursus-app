@@ -32,7 +32,17 @@ Peran: bagian B (routing, controller, CRUD, logika bisnis) dan C (validasi, aute
 | 2026-12-01 | Satriah | CRUD jadwal kelas untuk admin | d13c432 | Selesai |
 | 2026-12-02 | Satriah | CRUD kursus dan kategori kursus untuk admin; perbaikan `$fillable` kategori pada model Kursus | 4bc59b6 (PR #4) | Selesai |
 | 2026-12-01 s.d. 2026-12-02 | Satriah | Pengujian manual: login gagal, validasi kosong, 403 untuk role salah, daftar ganda, kuota penuh, hapus data yang masih dipakai | Catatan uji di deskripsi PR #2, #3, #4 | Selesai |
-| TODO | Satriah | Catatan presentasi dan README awal | TODO (tautkan PR dokumentasi) | TODO |
+| 2026-12-16 | Satriah | Sanctum stateful, konstanta status dan method kuota, unit test, PendaftaranService | PR #14, #15, #16 | Selesai |
+| 2026-12-17 | Satriah | Halaman Kelas Saya, tes akses, login, dan alur pendaftaran | PR #17, #18, #19 | Selesai |
+| 2026-12-17 s.d. 2026-12-18 | Satriah | Pengamanan API menurut role, validasi API, pembatasan login | PR #20, #21 | Selesai |
+| 2026-12-19 | Satriah | Layout bersama, sisa_kuota dengan withCount (N+1), aturan API pendaftaran, halaman Daftar Kelas dengan Fetch | PR #22, #23, #24, #25 | Selesai |
+| 2026-12-20 | Satriah | Perbaikan typo pada down() migrasi | PR #26 | Selesai |
+| 2026-12-26 | Satriah | Kata sandi seeder dari .env | PR #28 | Selesai |
+| 2026-12-27 | Satriah | Hosting, deploy, dan konfigurasi produksi di kursusenglish.my.id | Situs online | Selesai |
+| 2026-12-27 | Satriah | Menu Pendaftaran Saya hanya untuk peserta | PR #30 | Selesai |
+| 2026-12-28 | Satriah | README untuk UAS dan pencarian di Daftar Kelas | PR #32, #33 | Selesai |
+| 2026-12-28 | Satriah | Pengukuran kinerja daftar jadwal: 53 query menjadi 3 (50 kelas) | Laporan UAS | Selesai |
+| 2026-12-26 s.d. 2026-12-28 | Satriah | Tinjauan dan merge PR rekan | PR #27, #31 | Selesai |
 
 Ringkasan Satriah:
 - Fitur yang dikerjakan: login dan logout, middleware role, validasi dengan Form Request, pendaftaran dengan aturan kuota, verifikasi pembayaran, CRUD jadwal kelas, kursus, dan kategori.
@@ -57,18 +67,22 @@ Peran: bagian A (database, migration, seeder, relasi ORM) dan D (RESTful API, pe
 | 2026-12-11 | Azarya | Integrasi dan merge pembaruan README | e5d1c4f (PR #8) | Selesai |
 | 2026-12-12 | Azarya | Integrasi dan merge API pendaftaran-pembayaran serta API auth-kursus-jadwal | 0ba3ac0 (PR #9), cefa190 (PR #10) | Selesai |
 | 2026-12-12 | Azarya | Integrasi dan merge panduan akun/README serta penambahan ERD final (`docs/erd_final.jpg`) | dce4431, 10979d6 (PR #11), 90f35f4 (PR #12) | Selesai |
-```[cite: 16, 17, 18, 19]
 
-*(Catatan: pastikan baris `| Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |` di atas tidak terduplikasi kalau kamu mengganti baris `TODO` saja di dalam tabel yang sudah ada[cite: 15].)*
 
 ## Citra Meisya Tandai
 
+| Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
+|---|---|---|---|---|
 | 2026-12-12 | Citra | Uji Postman dan lengkapi role auth, kursus, jadwal | 0c8eb2b | Selesai |
 
 ## Munawwarah
 
+| Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
+|---|---|---|---|---|
 | 2026-12-12 | Munawwarah | Lengkapi panduan Postman dan kontribusi tim di README | e4b8b69 | Selesai |
 
 ## Vivin Dwi Agra
 
+| Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
+|---|---|---|---|---|
 | 2026-12-12 | Vivin | Uji Postman dan lengkapi role pendaftaran serta pembayaran | 4e98292 | Selesai |

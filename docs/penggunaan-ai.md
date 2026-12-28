@@ -17,6 +17,10 @@ Isi catatan ini dengan jujur sesuai yang benar-benar terjadi pada masing-masing 
 | Satriah / 1-12-2026 s.d 2-12-2026 | Asisten AI (Claude): kerangka CRUD jadwal kelas, kursus, dan kategori | Controller, Form Request, view, dan route resource | Diuji manual: tambah, ubah, hapus, validasi, hapus data yang masih dipakai ditolak, 403 untuk peserta |
 | Satriah / 2-12-2026 | Asisten AI (Claude): menjelaskan pesan error dan mencari penyebabnya | Perbaikan import `BelongsTo` dan `$fillable` pada model Kursus | Error hilang; kategori tersimpan saat diuji |
 | Satriah / 2-12-2026 s.d 11-12-2026 | Asisten AI (Claude): menyusun dokumentasi | Draf README, gambar ERD dari kode Mermaid, catatan presentasi, PRD UAS | Isi dicocokkan dengan kode dan database yang sebenarnya, lalu diperbaiki |
+| Satriah / 27-12-2026 | Asisten AI (Claude): menemukan bug menu dan menyusun tes | navbar.blade.php dan HalamanPendaftaranSayaTest (PR #30) | Tes gagal dulu (42 lulus, 1 gagal), lalu 43 lulus; dicek di situs online; di-merge Citra |
+| Satriah / 28-12-2026 | Asisten AI (Claude): menyusun README | README.md (PR #32) | Perubahan dicek dengan git diff; di-merge Vivin |
+| Satriah / 28-12-2026 | Asisten AI (Claude): menulis fitur pencarian dan tesnya | daftar-kelas.js, create.blade.php, HalamanDaftarKelasTest (PR #33) | 44 tes lulus; dicoba di lokal dan situs online; di-merge rekan |
+| Satriah / 28-12-2026 | Asisten AI (Claude): cara mengukur kinerja dan draf laporan UAS | Berkas ukur sementara (tidak di-commit), draf laporan | Diukur sendiri, tiga kali per kondisi; isi laporan dilengkapi dan diperiksa sebelum dikumpulkan |
 
 Catatan pemahaman: bagian di atas dipelajari dan dapat dijelaskan sendiri (alur login dan sesi, perbedaan 401 dan 403, aturan kuota, transaksi pada verifikasi pembayaran, alasan data yang masih dipakai tidak boleh dihapus).
 

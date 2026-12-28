@@ -4,19 +4,23 @@ Proyek mata kuliah Pengembangan Web (kelas 3A), Kelompok 8, Universitas Mega Bua
 
 Aplikasi web berbasis Laravel untuk mengelola kursus bahasa Inggris: admin mengelola kursus dan jadwal kelas, peserta mendaftar ke kelas, dan admin mencatat pembayaran yang memverifikasi pendaftaran. Tersedia juga RESTful API berautentikasi token (Laravel Sanctum).
 
+**Situs online:** https://kursusenglish.my.id
+
 ## Fitur utama
 
 - Login dan logout dengan tiga role: admin, instruktur, dan peserta
 - Pembatasan akses per role di sisi server (middleware `role`)
+- Halaman Daftar Kelas dan Pendaftaran Saya yang memuat data dengan Fetch API (Sanctum mode stateful)
+- Halaman Kelas Saya untuk instruktur
 - CRUD jadwal kelas, kursus, dan kategori kursus (khusus admin)
 - Pendaftaran peserta ke jadwal kelas dengan aturan kuota dan larangan daftar ganda
 - Pencatatan pembayaran oleh admin yang otomatis memverifikasi pendaftaran
-- RESTful API (20 endpoint) dengan autentikasi token Sanctum dan Postman Collection
+- RESTful API (19 endpoint) dengan autentikasi token Sanctum dan Postman Collection
 
 ## Teknologi
 
-- Laravel 13, PHP 8.4.1 atau lebih baru (dikembangkan dengan PHP 8.5)
-- Laravel Sanctum untuk token API
+- Laravel 13.45, Sanctum 4.5, PHP 8.4.1 atau lebih baru (dikembangkan dengan PHP 8.5)
+- Token API dan sesi stateful dengan Laravel Sanctum
 - MySQL / MariaDB
 - Bootstrap 5 (CDN)
 - Git dan GitHub, Postman
@@ -26,7 +30,7 @@ Aplikasi web berbasis Laravel untuk mengelola kursus bahasa Inggris: admin menge
 | Role | Hak akses (aplikasi web) |
 |---|---|
 | Admin | Mengelola kursus, kategori, dan jadwal kelas; mencatat pembayaran dan memverifikasi pendaftaran |
-| Instruktur | Login dan melihat dashboard; menjadi pengampu jadwal kelas (halaman khusus instruktur direncanakan di tahap UAS) |
+| Instruktur | Melihat kelas yang diampu beserta peserta terverifikasi |
 | Peserta | Melihat daftar jadwal kelas dan mendaftar; melihat status pendaftaran sendiri |
 
 Akses yang tidak sesuai role ditolak dengan **403**.
@@ -131,21 +135,29 @@ php artisan migrate:fresh --seed
 php artisan serve
 ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 Buka `http://127.0.0.1:8000`. File `.env` tidak ikut repositori; `.env.example` tidak berisi rahasia.
+
+Menjalankan tes otomatis:
+
+```bash
+php artisan test
+```
+
+Hasil terakhir: 43 tes lulus.
 
 ## Akun uji (dummy)
 
 Dibuat oleh `database/seeders/DatabaseSeeder.php`.
 
-| Role | Nama | Email | Password |
-|---|---|---|---|
-| Admin | Admin Kursus | admin@kursus.test | password123 |
-| Instruktur | Budi Santoso | instruktur@kursus.test | password123 |
-| Peserta | Rina Wijaya | siswa@kursus.test | password123 |
+| Role | Nama | Email |
+|---|---|---|
+| Admin | Admin Kursus | admin@kursus.test |
+| Instruktur | Budi Santoso | instruktur@kursus.test |
+| Peserta | Rina Wijaya | siswa@kursus.test |
 
+Di lokal, kata sandinya `password123`. Di situs online kata sandinya berbeda (diambil dari `SEED_PASSWORD`) dan dikirim lewat catatan pengumpulan di Edlink.
 
-Seeder juga membuat contoh kursus ("English Conversation & Grammar") dan jadwal kelas, termasuk satu kelas berkuota 0 untuk menguji aturan kuota penuh.
+Seeder juga membuat contoh kursus ("English Conversation & Grammar") dan tiga jadwal kelas, termasuk satu berkuota 0 untuk menguji aturan kuota penuh.
 
 ## Halaman aplikasi (web)
 
@@ -155,6 +167,8 @@ Seeder juga membuat contoh kursus ("English Conversation & Grammar") dan jadwal 
 | POST | `/logout` | login | Logout |
 | GET | `/dashboard` | login | Dashboard sesuai role |
 | GET, POST | `/pendaftaran` | peserta | Daftar jadwal kelas dan mendaftar |
+| GET | `/pendaftaran-saya` | peserta | Status pendaftaran sendiri |
+| GET | `/instruktur/kelas` | instruktur | Kelas yang diampu |
 | GET | `/admin/pembayaran` | admin | Daftar pendaftaran yang menunggu verifikasi |
 | POST | `/admin/pendaftaran/{pendaftaran}/bayar` | admin | Catat pembayaran dan verifikasi |
 | Resource | `/admin/jadwal` | admin | CRUD jadwal kelas |
@@ -174,21 +188,18 @@ Base URL: `http://127.0.0.1:8000/api`. Format data JSON. Semua endpoint di luar 
 | GET | `/api/user` | Data pengguna yang sedang login (bawaan Sanctum) | semua role
 | GET | `/api/kursus` | Daftar kursus | semua role
 | GET | `/api/kursus/{id}` | Detail kursus | semua role
-| POST | `/api/kursus` | Tambah kursus | admin, instruktur
-| PUT | `/api/kursus/{id}` | Ubah kursus | admin, instruktur
-| DELETE | `/api/kursus/{id}` | Hapus kursus | admin, instruktur
+| POST | `/api/kursus` | Tambah kursus | admin
+| PUT | `/api/kursus/{id}` | Ubah kursus | admin
+| DELETE | `/api/kursus/{id}` | Hapus kursus | admin
 | GET | `/api/jadwal` | Daftar jadwal kelas | semua role
 | GET | `/api/jadwal/{id}` | Detail jadwal kelas | semua role
-| POST | `/api/jadwal` | Tambah jadwal kelas | admin, instruktur
-| PUT | `/api/jadwal/{id}` | Ubah jadwal kelas | admin, instruktur
-| DELETE | `/api/jadwal/{id}` | Hapus jadwal kelas | admin, instruktur
+| POST | `/api/jadwal` | Tambah jadwal kelas | admin
+| PUT | `/api/jadwal/{id}` | Ubah jadwal kelas | admin
+| DELETE | `/api/jadwal/{id}` | Hapus jadwal kelas | admin
 | GET | `/api/pendaftaran` | Daftar pendaftaran | peserta, admin |
 | GET | `/api/pendaftaran/{id}` | Detail pendaftaran | peserta (milik sendiri), admin |
 | POST | `/api/pendaftaran` | Buat pendaftaran | peserta |
-| PATCH | `/api/pendaftaran/{id}/status` | Ubah status pendaftaran | admin, instruktur |
-| POST | `/api/pendaftaran/{id}/bayar` | Catat pembayaran pendaftaran | peserta (membayar sendiri) |
-
-> TODO: tambahkan kolom role yang berhak untuk tiap endpoint setelah diverifikasi di controller API (`app/Http/Controllers/Api`) dan lewat uji di Postman.
+| POST | `/api/pendaftaran/{id}/bayar` | Catat pembayaran pendaftaran | admin |
 
 Status code yang dipakai: 200/201 (sukses), 204 (hapus tanpa isi), 401 (belum login atau token tidak valid), 403 (tanpa izin), 404 (data tidak ditemukan), 422 (validasi gagal).
 
@@ -212,13 +223,13 @@ Koleksi mencakup skenario sukses dan gagal: validasi, data tidak ditemukan, dan 
 
 ## Pembagian tugas dan kontribusi
 
-| Anggota | Peran | Kontribusi |
+| Anggota | UTS | UAS |
 |---|---|---|
-| Azarya Anugrah R. | A dan D | Migration, seeder, model, relasi; RESTful API dan Postman Collection |
-| Satriah Kahar Djabal Tira | B dan C | Login/logout, middleware role, validasi (Form Request); pendaftaran dan aturan kuota, verifikasi pembayaran, CRUD jadwal kelas, kursus, dan kategori |
-| Citra Meisya Tandai | API Auth, Kursus, & Jadwal | Menguji endpoint Auth, Kursus, dan Jadwal di Postman (200/201, 204, 401, 403, 404, 422), menyimpan collection ke docs/api_auth_kursus_jadwal.postman_collection.json, dan melengkapi kolom Role pada tabel RESTful API. |
-| Munawwarah | Dokumentasi README | Membersihkan TODO, menulis panduan Postman, merapikan tabel kontribusi |
-| Vivin Dwi Agra | API Pendaftaran & Pembayaran | Menguji endpoint pendaftaran dan pembayaran di Postman (200/201, 401, 403, 404, 422), menyimpan collection ke docs/api_pendaftaran_pembayaran.postman_collection.json, melengkapi kolom Role pada tabel RESTful API, dan menemukan bug kuota serta pembayaran ganda. |
+| Satriah Kahar Djabal Tira | Login/logout, middleware role, Form Request, pendaftaran dan kuota, verifikasi pembayaran, CRUD | Backend, hosting, deploy, seeder, perbaikan menu |
+| Azarya Anugrah R. | Migration, seeder, model, relasi, API | Redirect HTTPS |
+| Vivin Dwi Agra | API Pendaftaran dan Pembayaran serta pengujiannya | Halaman Pendaftaran Saya |
+| Citra Meisya Tandai | Pengujian API Auth, Kursus, dan Jadwal | Uji situs online dan uji pengguna |
+| Munawwarah | Dokumentasi README | Panduan pengguna |
 
 Setiap fitur dikerjakan di branch sendiri dan digabung ke `main` lewat pull request. Bukti kontribusi lengkap ada di riwayat commit dan pull request repositori ini.
 
@@ -226,7 +237,14 @@ Setiap fitur dikerjakan di branch sendiri dan digabung ke `main` lewat pull requ
 
 Asisten AI dipakai untuk membantu menyusun kerangka kode, menjelaskan pesan error, dan merencanakan langkah kerja. Semua kode diuji manual oleh anggota yang bersangkutan (skenario berhasil, gagal, dan akses ditolak). Rincian per anggota ada di logbook kontribusi dan catatan penggunaan AI.
 
-## Rilis dan rencana
+## Dokumen
+
+- [Logbook kontribusi](docs/logbook-kontribusi.md)
+- [Penggunaan AI](docs/penggunaan-ai.md)
+- [Hasil uji situs dan uji pengguna](docs/uji-pengguna.md)
+- [Laporan UTS](docs/LAPORAN%20UTS%20KELOMPOK%208.pdf)
+
+## Rilis
 
 - `uts-v1.0`: Milestone 1 (back-end berfungsi dan teruji)
-- Rencana UAS: antarmuka responsif dan halaman khusus instruktur, integrasi front-end dengan API (Fetch/Axios), pengujian otomatis (unit dan feature test), optimasi query, deployment ke URL publik, dan dokumentasi lengkap
+- `v1.0-uas`: rilis UAS

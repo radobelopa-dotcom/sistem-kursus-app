@@ -4,7 +4,7 @@ Situs: https://kursusenglish.my.id
 
 Tanggal: 27-12-2026
 
-HP dan browser:
+HP dan browser:oppo A16
 
 ## A. Admin (persiapan)
 
@@ -19,11 +19,11 @@ HP dan browser:
 | No | Langkah | Seharusnya | Hasil sebenarnya | Status (Lolos/Gagal) | Screenshot |
 |----|---------|------------|------------------|----------------------|------------|
 | B1 | Login sebagai siswa, tekan Daftar Kelas | Berhasil masuk dan halaman Daftar Kelas tampil |berhasil |lolos | |
-| B2 | Coba daftar Kelas Penuh | Tidak bisa mendaftar |tidak dapat mendaftar |gagal | |
+| B2 | Coba daftar Kelas Penuh | Tidak bisa mendaftar |lolos |lolos | |
 | B3 | Daftar " english" | Pendaftaran berhasil |berhasil |lolos | |
-| B4 | Coba daftar " english" sekali lagi | Tidak bisa mendaftar dua kali |tidak dapat menekan tombol |gagal | |
+| B4 | Coba daftar " english" sekali lagi | Tidak bisa mendaftar dua kali |lolos |lolos | |
 | B5 | Buka menu Pendaftaran Saya | Status "english" belum terverifikasi (label kuning) |label kunig |lolos | |
-| B6 | Ketik alamat https://kursusenglish.my.id/admin/pembayaran, kembali, lalu logout | Akses ditolak (403), lalu berhasil keluar |di tolak |gagal | |
+| B6 | Ketik alamat https://kursusenglish.my.id/admin/pembayaran, kembali, lalu logout | Akses ditolak (403), lalu berhasil keluar |lolos |lolos | |
 
 ## C. Admin (verifikasi pembayaran)
 
@@ -59,7 +59,7 @@ Inisial:Manto
 
 Berhasil/tidak:berhasil
 
-Waktu:15 mrnit
+Waktu: (perkiraan)kurang dari 1 menit
 
 Yang membingungkan:tampilan navbar instruktur belum ada
 

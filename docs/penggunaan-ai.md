@@ -31,6 +31,7 @@ Catatan pemahaman: bagian di atas dipelajari dan dapat dijelaskan sendiri (alur 
 | Azarya / 2026-12-01 s.d. 2026-12-07 | Asisten AI: perancangan skema database, migration, relasi ORM, dan data seeder | Migration, relasi model/ORM, `DatabaseSeeder`, dan seeder jadwal (`c6f6a37`, `099f991`) | Migrasi dan seeding dijalankan; relasi serta data awal (`jadwal Sore B`, `Kelas Penuh`, `role admin`) terverifikasi di database |
 | Azarya / 2026-12-02 s.d. 2026-12-12 | Asisten AI: penyusunan dan pengujian endpoint RESTful API serta alur autentikasi/token | Endpoint API auth, kursus, jadwal, pendaftaran, dan pembayaran (`3bed962`, PR #5–#10) | Diuji di Postman (`200`, `201`, `404`, `422`, dan `200 Logout` dengan token admin/variabel collection) |
 | Azarya / 2026-12-07 s.d. 2026-12-12 | Asisten AI: asistensi penyusunan dokumentasi proyek dan diagram ERD | Laporan UTS (`LAPORAN UTS KELOMPOK 8.pdf`), README/panduan, dan ERD final (`9c5956e`, `dce4431`, PR #11–#12) | Dicocokkan dengan struktur database, endpoint API, dan alur aplikasi yang berjalan |
+| Azarya / 2026-12-28 s.d. 2026-12-29 | Asisten AI: review alur Git, draf deskripsi PR, dan pengecekan perintah | Koleksi Postman di `docs/`, `docs/logbook-kontribusi.md`, `docs/penggunaan-ai.md` (`1e79891`, PR #37, PR #40) | Memeriksa langsung diff di GitHub, memastikan tidak ada token yang ikut ter-commit, serta mencocokkan ID uji lokal |
 
 ## Citra Meisya Tandai
 

@@ -86,3 +86,4 @@ Peran: bagian A (database, migration, seeder, relasi ORM) dan D (RESTful API, pe
 | Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
 |---|---|---|---|---|
 | 2026-12-12 | Vivin | Uji Postman dan lengkapi role pendaftaran serta pembayaran | 4e98292 | Selesai |
+| 2026-12-28 | Vivin | Rapikan halaman Verifikasi Pembayaran dan tautan Kelas Saya, tambah 2 tes (46 tes lulus) | 54b479e (PR #35) | Selesai |

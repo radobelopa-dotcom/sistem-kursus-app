@@ -74,6 +74,9 @@ Peran: bagian A (database, migration, seeder, relasi ORM) dan D (RESTful API, pe
 | Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
 |---|---|---|---|---|
 | 2026-12-12 | Citra | Uji Postman dan lengkapi role auth, kursus, jadwal | 0c8eb2b | Selesai |
+| 2026-12-27 | Citra | Uji situs online lewat ponsel (tiga peran) dan uji pengguna di luar tim | PR #31 | Selesai |
+| 2026-12-27 | Citra | Tinjauan dan merge PR rekan | PR #29, #30 | Selesai |
+| 2026-12-28 | Citra | Perbaikan status dan catatan hasil uji | PR #36 | Selesai |
 
 ## Munawwarah
 

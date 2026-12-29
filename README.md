@@ -143,7 +143,7 @@ Menjalankan tes otomatis:
 php artisan test
 ```
 
-Hasil terakhir: 43 tes lulus.
+Hasil terakhir: 46 tes lulus.
 
 ## Akun uji (dummy)
 
@@ -239,6 +239,8 @@ Asisten AI dipakai untuk membantu menyusun kerangka kode, menjelaskan pesan erro
 
 ## Dokumen
 
+- [Laporan UAS](docs/Laporan-UAS-Kelompok-8.pdf)
+- [Panduan pengguna](docs/panduan-pengguna.md)
 - [Logbook kontribusi](docs/logbook-kontribusi.md)
 - [Penggunaan AI](docs/penggunaan-ai.md)
 - [Hasil uji situs dan uji pengguna](docs/uji-pengguna.md)

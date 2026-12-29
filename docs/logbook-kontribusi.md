@@ -83,6 +83,10 @@ Peran: bagian A (database, migration, seeder, relasi ORM) dan D (RESTful API, pe
 | Tanggal | Anggota | Tugas / hasil | Bukti commit/PR/issue | Status |
 |---|---|---|---|---|
 | 2026-12-12 | Munawwarah | Lengkapi panduan Postman dan kontribusi tim di README | e4b8b69 | Selesai |
+| 2026-12-18 | Munawwarah | Tinjauan dan merge PR rekan | PR #21 | Selesai |
+| 2026-12-28 | Munawwarah | Tinjauan dan merge PR rekan | PR #34 | Selesai |
+| 2026-12-29 | Munawwarah | Panduan pengguna bergambar per peran, termasuk 9 screenshot | PR #38 | Selesai |
+
 
 ## Vivin Dwi Agra
 

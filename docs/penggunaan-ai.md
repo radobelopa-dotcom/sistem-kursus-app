@@ -45,6 +45,7 @@ Catatan pemahaman: bagian di atas dipelajari dan dapat dijelaskan sendiri (alur 
 | Anggota / tanggal | Alat dan tujuan | Bagian yang digunakan | Verifikasi / hasil |
 |---|---|---|---|
 | Munawwarah / 2026-12-12 | Asisten AI: menyusun dan merapikan panduan penggunaan serta dokumentasi kontribusi | Panduan Postman dan bagian kontribusi tim di `README.md` (`e4b8b69`) | Dicek keterbacaannya dan dicocokkan dengan alur proyek serta daftar kontributor |
+| Munawwarah / 29-12-2026 | Asisten AI (Claude): kerangka teks panduan dan langkah upload | docs/panduan-pengguna.md (PR #38) | Screenshot diambil sendiri dan dicocokkan dengan tampilan situs |
 
 ## Vivin Dwi Agra
 

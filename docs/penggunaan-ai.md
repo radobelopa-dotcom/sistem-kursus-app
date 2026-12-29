@@ -21,6 +21,7 @@ Isi catatan ini dengan jujur sesuai yang benar-benar terjadi pada masing-masing 
 | Satriah / 28-12-2026 | Asisten AI (Claude): menyusun README | README.md (PR #32) | Perubahan dicek dengan git diff; di-merge Vivin |
 | Satriah / 28-12-2026 | Asisten AI (Claude): menulis fitur pencarian dan tesnya | daftar-kelas.js, create.blade.php, HalamanDaftarKelasTest (PR #33) | 44 tes lulus; dicoba di lokal dan situs online; di-merge rekan |
 | Satriah / 28-12-2026 | Asisten AI (Claude): cara mengukur kinerja dan draf laporan UAS | Berkas ukur sementara (tidak di-commit), draf laporan | Diukur sendiri, tiga kali per kondisi; isi laporan dilengkapi dan diperiksa sebelum dikumpulkan |
+| Satriah / 29-12-2026 | Asisten AI (Claude): perintah git mv untuk merapikan gambar panduan | docs/panduan (PR #39) | git status menunjukkan 9 renamed; preview dicek di VS Code; di-merge rekan |
 
 Catatan pemahaman: bagian di atas dipelajari dan dapat dijelaskan sendiri (alur login dan sesi, perbedaan 401 dan 403, aturan kuota, transaksi pada verifikasi pembayaran, alasan data yang masih dipakai tidak boleh dihapus).
 

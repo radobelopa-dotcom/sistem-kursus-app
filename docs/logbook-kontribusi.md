@@ -43,6 +43,8 @@ Peran: bagian B (routing, controller, CRUD, logika bisnis) dan C (validasi, aute
 | 2026-12-28 | Satriah | README untuk UAS dan pencarian di Daftar Kelas | PR #32, #33 | Selesai |
 | 2026-12-28 | Satriah | Pengukuran kinerja daftar jadwal: 53 query menjadi 3 (50 kelas) | Laporan UAS | Selesai |
 | 2026-12-26 s.d. 2026-12-28 | Satriah | Tinjauan dan merge PR rekan | PR #27, #31 | Selesai |
+| 2026-12-28 s.d. 2026-12-29 | Satriah | Tinjauan dan merge PR rekan | PR #35, #36, #37, #38, #40, #41, #42, #43, #44 | Selesai |
+| 2026-12-29 | Satriah | Memindahkan dan menamai ulang gambar panduan agar tampil | PR #39 | Selesai |
 
 Ringkasan Satriah:
 - Fitur yang dikerjakan: login dan logout, middleware role, validasi dengan Form Request, pendaftaran dengan aturan kuota, verifikasi pembayaran, CRUD jadwal kelas, kursus, dan kategori.

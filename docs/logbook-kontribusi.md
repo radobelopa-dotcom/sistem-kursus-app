@@ -67,7 +67,7 @@ Peran: bagian A (database, migration, seeder, relasi ORM) dan D (RESTful API, pe
 | 2026-12-11 | Azarya | Integrasi dan merge pembaruan README | e5d1c4f (PR #8) | Selesai |
 | 2026-12-12 | Azarya | Integrasi dan merge API pendaftaran-pembayaran serta API auth-kursus-jadwal | 0ba3ac0 (PR #9), cefa190 (PR #10) | Selesai |
 | 2026-12-12 | Azarya | Integrasi dan merge panduan akun/README serta penambahan ERD final (`docs/erd_final.jpg`) | dce4431, 10979d6 (PR #11), 90f35f4 (PR #12) | Selesai |
-
+| 2026-12-28 | Azarya | Pembaruan koleksi Postman v2.1 (api_auth_kursus_jadwal & api_pendaftaran_pembayaran) di docs/ tanpa token (ID uji lokal: instruktur_id: 2, kursus id: 2, jadwal id: 4) | 1e79891 (PR #37) | Selesai |
 
 ## Citra Meisya Tandai
 

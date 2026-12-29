@@ -38,6 +38,7 @@ Catatan pemahaman: bagian di atas dipelajari dan dapat dijelaskan sendiri (alur 
 | Anggota / tanggal | Alat dan tujuan | Bagian yang digunakan | Verifikasi / hasil |
 |---|---|---|---|
 | Citra / 2026-12-12 | Asisten AI: asistensi pengujian endpoint API dan pengecekan hak akses role | Dokumentasi/pengujian API auth, kursus, dan jadwal (`0c8eb2b`) | Diuji di Postman dan dicocokkan dengan aturan role pada endpoint terkait |
+| Citra / 27-12-2026 | Asisten AI (Claude): panduan langkah uji situs dan cara mengisi GitHub | docs/uji-pengguna.md (PR #31, #36) | Uji dijalankan sendiri di ponsel, hasil dicatat sesuai yang tampil |
 
 ## Munawwarah
 

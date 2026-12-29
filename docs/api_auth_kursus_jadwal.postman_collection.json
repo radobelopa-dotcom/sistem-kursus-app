@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "60b04ee6-b426-4be2-bde8-db98d98a195b",
+    "_postman_id": "364d1efb-c37f-438a-90bd-23c407ed403f",
     "name": "API Auth Kursus Jadwal",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60669070",
-    "_collection_link": "https://go.postman.co/collection/60669070-60b04ee6-b426-4be2-bde8-db98d98a195b?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/60669070-364d1efb-c37f-438a-90bd-23c407ed403f?source=collection_link"
   },
   "item": [
     {
@@ -58,73 +58,7 @@
           ]
         }
       },
-      "response": [
-        {
-          "name": "200 Login",
-          "originalRequest": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Accept",
-                "value": "application/json"
-              }
-            ],
-            "body": {
-              "mode": "raw",
-              "raw": "{\r\n  \"email\": \"admin@kursus.test\",\r\n  \"password\": \"password123\"\r\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "{{base_url}}/login",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "login"
-              ]
-            }
-          },
-          "status": "OK",
-          "code": 200,
-          "_postman_previewlanguage": "json",
-          "header": [
-            {
-              "key": "Host",
-              "value": "127.0.0.1:8000"
-            },
-            {
-              "key": "Connection",
-              "value": "close"
-            },
-            {
-              "key": "X-Powered-By",
-              "value": "PHP/8.5.0"
-            },
-            {
-              "key": "Cache-Control",
-              "value": "no-cache, private"
-            },
-            {
-              "key": "Date",
-              "value": "Sat, 12 Dec 2026 02:12:58 GMT"
-            },
-            {
-              "key": "Content-Type",
-              "value": "application/json"
-            },
-            {
-              "key": "Access-Control-Allow-Origin",
-              "value": "*"
-            }
-          ],
-          "cookie": [],
-          "body": "{\n  \"status\": \"success\",\n  \"message\": \"Login berhasil.\",\n  \"token\": \"2|srlvwc7aDOTwyJ0ejYveg5Sgy9GQpVJSP0pcbnXP2f769792\",\n  \"user\": {\n    \"id\": 1,\n    \"name\": \"Admin Kursus\",\n    \"email\": \"admin@kursus.test\",\n    \"email_verified_at\": null,\n    \"role\": \"admin\",\n    \"created_at\": \"2026-12-11T09:09:40.000000Z\",\n    \"updated_at\": \"2026-12-11T09:09:40.000000Z\"\n  }\n}"
-        }
-      ]
+      "response": []
     },
     {
       "name": "Me",

@@ -50,5 +50,6 @@ Catatan pemahaman: bagian di atas dipelajari dan dapat dijelaskan sendiri (alur 
 | Anggota / tanggal | Alat dan tujuan | Bagian yang digunakan | Verifikasi / hasil |
 |---|---|---|---|
 | Vivin / 2026-12-12 | Asisten AI: asistensi pengujian endpoint API dan pengecekan hak akses role | Dokumentasi/pengujian API pendaftaran dan pembayaran (`4e98292`) | Diuji di Postman dan dicocokkan dengan aturan role pendaftaran serta pembayaran |
+| Vivin / 2026-12-28 | Claude: menyusun kode tampilan dan tes, membantu perintah terminal dan Git | Halaman Verifikasi Pembayaran, tautan Kelas Saya, dan `TampilanAdminInstrukturTest.php` (`54b479e`, PR #35) | Dicek dengan git status (3 berkas), php artisan test (46 lulus)|
 
 Catatan pemahaman: bagian di atas diperiksa dan disesuaikan dengan hasil pengujian endpoint pendaftaran dan pembayaran.
